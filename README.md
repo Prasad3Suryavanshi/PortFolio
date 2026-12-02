@@ -1,1 +1,0 @@
-# F\*ck Style — Go Minimal
