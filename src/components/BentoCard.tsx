@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 export const BENTO_TILE =
-  'group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-accent/40 sm:p-8'
+  'relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-colors hover:border-accent/40 sm:p-9'
 
 type BentoCardProps = {
   id: string
@@ -24,22 +24,18 @@ export function BentoCard({
       aria-labelledby={`${id}-title`}
       className={`${BENTO_TILE} ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px overflow-hidden"
-      >
-        <span className="circuit-flash block h-px w-1/3 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      </span>
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">
+      <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent">
         {label}
       </p>
       <h2
         id={`${id}-title`}
-        className="mt-3 font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl"
+        className="mt-4 max-w-[20ch] text-3xl leading-[1.05] tracking-[-0.02em] text-ink sm:text-4xl"
       >
         {title}
       </h2>
-      <div className="mt-4 text-sm leading-relaxed text-muted">{children}</div>
+      <div className="mt-5 max-w-[46ch] text-[0.95rem] leading-7 text-muted">
+        {children}
+      </div>
     </section>
   )
 }

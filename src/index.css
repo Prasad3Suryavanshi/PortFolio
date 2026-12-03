@@ -37,9 +37,9 @@
   --color-accent-ink: var(--accent-ink);
   --color-alert: var(--alert);
 
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+  --font-display: "IBM Plex Sans", "IBM Plex Sans JP", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans JP", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo,
     monospace;
 }
 
@@ -58,6 +58,7 @@ body {
   background-color: var(--background);
   color: var(--ink);
   font-family: var(--font-sans);
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -72,17 +73,6 @@ body {
   outline-offset: 3px;
 }
 
-.circuit-flash {
-  background-color: var(--accent);
-  transform: translateX(-100%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .circuit-flash {
-    animation: circuit-flash 5.5s linear infinite;
-  }
-}
-
 html[data-theme-transition] *,
 html[data-theme-transition] *::before,
 html[data-theme-transition] *::after {
@@ -90,15 +80,6 @@ html[data-theme-transition] *::after {
     box-shadow !important;
   transition-duration: 500ms !important;
   transition-timing-function: ease !important;
-}
-
-@keyframes circuit-flash {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(400%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
