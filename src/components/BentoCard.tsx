@@ -28,7 +28,7 @@ export function BentoCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px overflow-hidden"
       >
-        <span className="circuit-flash block h-px w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <span className="circuit-flash block h-px w-1/3 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </span>
       <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-accent">
         {label}

@@ -1,44 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #14110e;
-  --surface: #1d1813;
-  --surface-2: #272019;
-  --ink: #f6efe4;
-  --muted: #b9ab99;
-  --line: rgba(246, 239, 228, 0.14);
-  --accent: #f0b46a;
-  --accent-strong: #f7cb90;
-  --accent-soft: rgba(240, 180, 106, 0.12);
-  --accent-ink: #1b1207;
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  --background: #0f1319;
+  --surface: #171c25;
+  --ink: #e7eaee;
+  --muted: #a0a8b4;
+  --line: #2a313d;
+  --accent: #5ccfc0;
+  --accent-soft: rgba(92, 207, 192, 0.12);
+  --accent-ink: #0f1319;
+  --alert: #ff7a66;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="light"] {
-  --background: #f5efe5;
-  --surface: #fffaf2;
-  --surface-2: #ece1d1;
-  --ink: #241d15;
-  --muted: #5d5145;
-  --line: rgba(36, 29, 21, 0.16);
-  --accent: #8a4f0e;
-  --accent-strong: #6f3d07;
-  --accent-soft: rgba(138, 79, 14, 0.1);
-  --accent-ink: #fff8ee;
-  --shadow: 0 24px 60px rgba(72, 52, 32, 0.14);
+  --background: #f5f6f4;
+  --surface: #ffffff;
+  --ink: #14181f;
+  --muted: #566070;
+  --line: #d9dde2;
+  --accent: #1f4f8f;
+  --accent-soft: rgba(31, 79, 143, 0.1);
+  --accent-ink: #ffffff;
+  --alert: #b3321e;
+  --shadow: 0 24px 60px rgba(20, 24, 31, 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-alert: var(--alert);
 
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
@@ -76,15 +73,8 @@ body {
 }
 
 .circuit-flash {
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--accent),
-    transparent
-  );
-  background-position: -40% 0;
-  background-repeat: no-repeat;
-  background-size: 40% 100%;
+  background-color: var(--accent);
+  transform: translateX(-100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -104,10 +94,10 @@ html[data-theme-transition] *::after {
 
 @keyframes circuit-flash {
   from {
-    background-position: -40% 0;
+    transform: translateX(-100%);
   }
   to {
-    background-position: 140% 0;
+    transform: translateX(400%);
   }
 }
 
