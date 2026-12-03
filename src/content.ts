@@ -1,5 +1,6 @@
 export const profile = {
   name: 'Prasad Suryavanshi',
+  initials: 'PS',
   role: 'Security-led hybrid',
   positioning:
     'Security-led hybrid: cybersecurity work leads, backed by shipped full-stack projects.',
