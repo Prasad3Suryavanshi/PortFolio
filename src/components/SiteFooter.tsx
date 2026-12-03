@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { footer, profile } from '../content'
+import { profile } from '../content'
 
 export function SiteFooter() {
   const initialsRef = useRef<HTMLParagraphElement>(null)
@@ -30,18 +30,23 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line">
-      <p
-        ref={initialsRef}
-        aria-hidden="true"
-        className={`pointer-events-none px-6 pt-14 text-center font-display text-[clamp(8rem,30vw,20rem)] leading-[0.75] font-semibold tracking-[-0.07em] text-accent/15 transition-opacity duration-1000 ease-out md:px-8 [mask-image:linear-gradient(to_bottom,black_30%,transparent_100%)] ${
-          visible ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        {profile.initials}
-      </p>
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-12 text-sm text-muted sm:flex-row sm:items-center sm:justify-between md:px-8">
-        <p>{footer.note}</p>
-        <p className="font-mono text-xs tracking-wide">Security-led hybrid</p>
+      <div className="px-6 pt-14 text-center md:px-8">
+        <div className="mx-auto h-[clamp(3rem,11vw,7.2rem)] max-w-6xl overflow-hidden">
+          <p
+            ref={initialsRef}
+            aria-hidden="true"
+            className={`font-display text-[clamp(8rem,30vw,20rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-accent/15 transition-opacity duration-1000 ease-out ${
+              visible ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            {profile.initials}
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl justify-center px-6 pt-4 pb-12 text-center md:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+          {profile.name}
+        </p>
       </div>
     </footer>
   )

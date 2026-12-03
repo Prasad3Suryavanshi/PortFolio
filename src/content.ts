@@ -36,6 +36,4 @@ export const sectionCopy = {
   },
 } as const
 
-export const footer = {
-  note: 'Prasad Suryavanshi — building a security career in Japan.',
-}
+
