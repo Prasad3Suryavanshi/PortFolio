@@ -93,6 +93,15 @@ body {
   }
 }
 
+html[data-theme-transition] *,
+html[data-theme-transition] *::before,
+html[data-theme-transition] *::after {
+  transition-property: background-color, border-color, color, fill, stroke,
+    box-shadow !important;
+  transition-duration: 500ms !important;
+  transition-timing-function: ease !important;
+}
+
 @keyframes circuit-flash {
   from {
     background-position: -40% 0;
@@ -114,5 +123,11 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  html[data-theme-transition] *,
+  html[data-theme-transition] *::before,
+  html[data-theme-transition] *::after {
+    transition: none !important;
   }
 }
