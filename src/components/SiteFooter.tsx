@@ -35,7 +35,7 @@ export function SiteFooter() {
           <p
             ref={initialsRef}
             aria-hidden="true"
-            className={`font-display text-[clamp(8rem,30vw,20rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-accent/15 transition-opacity duration-1000 ease-out ${
+            className={`font-display text-[clamp(8rem,30vw,20rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-accent/15 transition-opacity duration-1000 ease-out [mask-image:linear-gradient(to_bottom,black_0%,black_15%,transparent_52%)] ${
               visible ? 'opacity-100' : 'opacity-0'
             }`}
           >
