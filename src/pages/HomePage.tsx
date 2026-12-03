@@ -6,7 +6,7 @@ export function HomePage() {
     <>
       <section
         aria-labelledby="hero-title"
-        className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-6xl flex-col items-center justify-center gap-7 px-6 py-24 text-center md:min-h-[calc(100svh-4rem)] md:px-8"
+        className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center gap-7 px-6 py-24 text-center md:px-8"
       >
         <span aria-hidden="true" className="h-px w-16 bg-accent" />
         <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-accent">

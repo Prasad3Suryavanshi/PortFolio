@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { SiteFooter } from './components/SiteFooter'
-import { SiteHeader } from './components/SiteHeader'
+import { ThemeToggle } from './components/ThemeToggle'
 import { useTheme } from './hooks/useTheme'
 import { onSectionLinkClick } from './lib/sectionNavigation'
 import { HomePage } from './pages/HomePage'
@@ -17,7 +17,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <SiteHeader theme={theme} onToggleTheme={toggleTheme} />
+      <ThemeToggle theme={theme} onToggle={toggleTheme} />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />

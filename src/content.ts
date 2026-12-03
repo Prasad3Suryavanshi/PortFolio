@@ -1,8 +1,3 @@
-export type NavigationItem = {
-  label: string
-  sectionId: string
-}
-
 export const profile = {
   name: 'Prasad Suryavanshi',
   role: 'Security-led hybrid',
@@ -11,14 +6,6 @@ export const profile = {
   status: 'Open to 2027 security roles',
   japanGoal: 'building a security career in Japan',
 }
-
-export const navigation: NavigationItem[] = [
-  { label: 'Projects', sectionId: 'projects' },
-  { label: 'About', sectionId: 'about' },
-  { label: 'Experience', sectionId: 'experience' },
-  { label: 'Skills', sectionId: 'skills' },
-  { label: 'Contact', sectionId: 'contact' },
-]
 
 export const sectionCopy = {
   projects: {

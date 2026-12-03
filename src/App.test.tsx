@@ -43,26 +43,17 @@ describe('App landing view', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 
-  it('links every navigation item to a section on the page', () => {
+  it('renders the bento tiles with stable section ids', () => {
     renderApp()
 
-    for (const label of [
-      'Projects',
-      'About',
-      'Experience',
-      'Skills',
-      'Contact',
+    for (const id of [
+      'about',
+      'projects',
+      'experience',
+      'skills',
+      'contact',
     ]) {
-      const link = screen.getByRole('link', {
-        name: new RegExp(`^${label}$`, 'i'),
-      })
-      const href = link.getAttribute('href')
-
-      expect(href).toMatch(/^#.+/)
-      expect(
-        document.getElementById(href!.slice(1)),
-        `section for ${label}`,
-      ).not.toBeNull()
+      expect(document.getElementById(id), `section ${id}`).not.toBeNull()
     }
   })
 
@@ -123,7 +114,7 @@ describe('App landing view', () => {
     }
   })
 
-  it('keeps hash routing intact when jumping to a section', async () => {
+  it('keeps hash routing intact when using the skip link', async () => {
     window.location.hash = '#/'
     const user = userEvent.setup()
 
@@ -133,14 +124,10 @@ describe('App landing view', () => {
       </HashRouter>,
     )
 
-    await user.click(
-      screen.getByRole('link', { name: /^projects$/i }),
-    )
+    await user.click(screen.getByRole('link', { name: /skip to content/i }))
 
     expect(window.location.hash).toBe('#/')
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Featured projects' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveFocus()
 
     window.location.hash = ''
   })
