@@ -11,6 +11,7 @@ type PillPosition = {
 }
 
 export function SiteNav() {
+  const navRef = useRef<HTMLElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const [pill, setPill] = useState<PillPosition | null>(null)
   const activeId = useActiveSection(SECTION_IDS)
@@ -19,12 +20,10 @@ export function SiteNav() {
     const list = listRef.current
     if (!list) return
 
-    const listRect = list.getBoundingClientRect()
-    const targetRect = target.getBoundingClientRect()
-
+    // Offset maths stay correct when the nav scrolls on narrow screens.
     setPill({
-      left: targetRect.left - listRect.left,
-      width: targetRect.width,
+      left: list.offsetLeft + target.offsetLeft,
+      width: target.offsetWidth,
     })
   }
 
@@ -34,8 +33,9 @@ export function SiteNav() {
 
   return (
     <nav
+      ref={navRef}
       aria-label="Primary"
-      className="relative order-3 w-full md:order-2 md:w-auto"
+      className="relative min-w-0 flex-1 overflow-x-auto md:flex-none"
       onMouseLeave={hidePill}
     >
       <span
@@ -49,7 +49,7 @@ export function SiteNav() {
       />
       <ul
         ref={listRef}
-        className="relative flex items-center gap-1 overflow-x-auto md:overflow-visible"
+        className="relative mx-auto flex w-max items-center gap-1"
       >
         {navigation.map((item) => (
           <li key={item.sectionId} className="shrink-0">
