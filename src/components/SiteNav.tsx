@@ -1,12 +1,9 @@
 import { useRef, useState } from 'react'
+import { navigation } from '../content'
+import { useActiveSection } from '../hooks/useActiveSection'
+import { onSectionLinkClick } from '../lib/sectionNavigation'
 
-const NAV_ITEMS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
-]
+const SECTION_IDS = navigation.map((item) => item.sectionId)
 
 type PillPosition = {
   left: number
@@ -16,6 +13,7 @@ type PillPosition = {
 export function SiteNav() {
   const listRef = useRef<HTMLUListElement>(null)
   const [pill, setPill] = useState<PillPosition | null>(null)
+  const activeId = useActiveSection(SECTION_IDS)
 
   function movePillTo(target: HTMLElement) {
     const list = listRef.current
@@ -35,29 +33,40 @@ export function SiteNav() {
   }
 
   return (
-    <nav aria-label="Primary" className="w-full md:w-auto">
+    <nav
+      aria-label="Primary"
+      className="relative order-3 w-full md:order-2 md:w-auto"
+      onMouseLeave={hidePill}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 rounded-full border border-accent/30 bg-accent-soft transition-[left,width,opacity] duration-300 ease-out"
+        style={
+          pill
+            ? { left: pill.left, width: pill.width, opacity: 1 }
+            : { left: 0, width: 0, opacity: 0 }
+        }
+      />
       <ul
         ref={listRef}
-        onMouseLeave={hidePill}
         className="relative flex items-center gap-1 overflow-x-auto md:overflow-visible"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 rounded-full border border-accent/30 bg-accent-soft transition-[left,width,opacity] duration-300 ease-out"
-          style={
-            pill
-              ? { left: pill.left, width: pill.width, opacity: 1 }
-              : { left: 0, width: 0, opacity: 0 }
-          }
-        />
-        {NAV_ITEMS.map((item) => (
-          <li key={item.href} className="shrink-0">
+        {navigation.map((item) => (
+          <li key={item.sectionId} className="shrink-0">
             <a
-              href={item.href}
+              href={`#${item.sectionId}`}
+              onClick={(event) =>
+                onSectionLinkClick(event, item.sectionId)
+              }
               onMouseEnter={(event) => movePillTo(event.currentTarget)}
               onFocus={(event) => movePillTo(event.currentTarget)}
               onBlur={hidePill}
-              className="relative z-10 inline-flex rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-ink"
+              aria-current={
+                activeId === item.sectionId ? 'location' : undefined
+              }
+              className={`relative z-10 inline-flex rounded-full px-3 py-1.5 text-sm transition-colors hover:text-ink ${
+                activeId === item.sectionId ? 'text-accent' : 'text-muted'
+              }`}
             >
               {item.label}
             </a>

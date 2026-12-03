@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { HashRouter, MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
+import { THEME_STORAGE_KEY } from './theme'
 
 function renderApp() {
   return render(
@@ -65,13 +66,18 @@ describe('App landing view', () => {
     }
   })
 
-  it('offers a skip link straight to the main content', () => {
+  it('offers a skip link straight to the main content', async () => {
+    const user = userEvent.setup()
     renderApp()
 
     const skipLink = screen.getByRole('link', { name: /skip to content/i })
 
     expect(skipLink).toHaveAttribute('href', '#main')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
+
+    await user.click(skipLink)
+
+    expect(screen.getByRole('main')).toHaveFocus()
   })
 
   it('gives every main-page section its own heading', () => {
@@ -117,6 +123,28 @@ describe('App landing view', () => {
     }
   })
 
+  it('keeps hash routing intact when jumping to a section', async () => {
+    window.location.hash = '#/'
+    const user = userEvent.setup()
+
+    render(
+      <HashRouter>
+        <App />
+      </HashRouter>,
+    )
+
+    await user.click(
+      screen.getByRole('link', { name: /^projects$/i }),
+    )
+
+    expect(window.location.hash).toBe('#/')
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Featured projects' }),
+    ).toBeInTheDocument()
+
+    window.location.hash = ''
+  })
+
   it('remembers the chosen theme across visits', async () => {
     const user = userEvent.setup()
     const firstVisit = renderApp()
@@ -128,7 +156,7 @@ describe('App landing view', () => {
     )
 
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(localStorage.getItem('portfolio-theme')).toBe('light')
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('light')
 
     firstVisit.unmount()
     renderApp()

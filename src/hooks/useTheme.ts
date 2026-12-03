@@ -1,8 +1,5 @@
 import { useEffect, useState } from 'react'
-
-export type Theme = 'dark' | 'light'
-
-export const THEME_STORAGE_KEY = 'portfolio-theme'
+import { THEME_STORAGE_KEY, type Theme } from '../theme'
 
 function readStoredTheme(): Theme | null {
   try {
