@@ -77,31 +77,10 @@ body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 40%,
-    transparent 70%
+    #000 35%,
+    transparent 100%
   );
-  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%);
-  -webkit-mask-size: 100% 300%;
-  mask-size: 100% 300%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0% 100%;
-  mask-position: 0% 100%;
-}
-
-.initials-fade.is-visible {
-  animation: initials-reveal 1.6s ease-out forwards;
-}
-
-@keyframes initials-reveal {
-  from {
-    -webkit-mask-position: 0% 100%;
-    mask-position: 0% 100%;
-  }
-  to {
-    -webkit-mask-position: 0% 0%;
-    mask-position: 0% 0%;
-  }
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
 }
 
 html[data-theme-transition] *,
