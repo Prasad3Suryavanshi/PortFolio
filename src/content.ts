@@ -46,7 +46,7 @@ export const profile = {
   languages: 'English (C1), Hindi, Marathi',
   graduation: 'B.Tech student, graduating May 2027',
   japanGoal:
-    'Build a security career in Japan and contribute to both the Japanese and Indian tech ecosystems.',
+    'Build a career in Japan and contribute to both the Japanese and Indian tech ecosystems.',
 }
 
 export const projects: Project[] = [
@@ -260,7 +260,7 @@ export const sectionCopy = {
   about: {
     label: '02 / About',
     title: 'A security-led hybrid',
-    body: 'Cybersecurity work leads here. Full-stack projects are the proof that ideas leave the notebook and ship.',
+    body: 'Computer science undergraduate focused on threat analysis and data systems. I build tools across the stack — from CLI utilities and web frameworks to security-focused extensions — and learn by shipping.',
   },
   experience: {
     label: '03 / Experience',

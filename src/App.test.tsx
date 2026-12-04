@@ -213,10 +213,13 @@ describe('App landing view', () => {
     renderApp()
 
     expect(
+      screen.getByText(/threat analysis and data systems/i),
+    ).toBeInTheDocument()
+    expect(
       screen.getByText('Full-stack engineering, applied security'),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/build a security career in Japan/i),
+      screen.getByText(/build a career in Japan/i),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', {
