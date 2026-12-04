@@ -1,7 +1,7 @@
 export type ProjectLink = {
   label: string
   href: string
-  kind: 'repo' | 'live'
+  kind: 'repo' | 'live' | 'package'
 }
 
 export type Project = {
@@ -99,6 +99,11 @@ export const projects: Project[] = [
         href: 'https://github.com/Prasad3Suryavanshi/Otter',
         kind: 'repo',
       },
+      {
+        label: 'newsposter on jsDelivr',
+        href: 'https://www.jsdelivr.com/package/npm/newsposter',
+        kind: 'package',
+      },
     ],
   },
   {
@@ -118,6 +123,11 @@ export const projects: Project[] = [
         label: 'saucypass repository',
         href: 'https://github.com/Prasad3Suryavanshi/SaucyPass',
         kind: 'repo',
+      },
+      {
+        label: 'saucypass on PyPI',
+        href: 'https://pypi.org/project/SaucyPass/',
+        kind: 'package',
       },
     ],
   },
@@ -158,6 +168,11 @@ export const projects: Project[] = [
         label: 'terminal clock repository',
         href: 'https://github.com/Prasad3Suryavanshi/Terminal-Clock-ASDFGH',
         kind: 'repo',
+      },
+      {
+        label: 'terminal clock on PyPI',
+        href: 'https://pypi.org/project/ASDFGH/',
+        kind: 'package',
       },
     ],
   },

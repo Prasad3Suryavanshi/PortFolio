@@ -238,6 +238,9 @@ describe('App landing view', () => {
     expect(
       screen.getByRole('link', { name: /newsposter repository/i }),
     ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/NewsPoster')
+    expect(
+      screen.getByRole('link', { name: /newsposter on jsdelivr/i }),
+    ).toHaveAttribute('href', 'https://www.jsdelivr.com/package/npm/newsposter')
     expect(screen.getByRole('link', { name: /otter repository/i })).toHaveAttribute(
       'href',
       'https://github.com/Prasad3Suryavanshi/Otter',
@@ -245,6 +248,9 @@ describe('App landing view', () => {
     expect(
       screen.getByRole('link', { name: /saucypass repository/i }),
     ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/SaucyPass')
+    expect(
+      screen.getByRole('link', { name: /saucypass on pypi/i }),
+    ).toHaveAttribute('href', 'https://pypi.org/project/SaucyPass/')
     expect(
       screen.getByRole('link', { name: /ftp secure transfer repository/i }),
     ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/FTP_App')
@@ -254,6 +260,9 @@ describe('App landing view', () => {
       'href',
       'https://github.com/Prasad3Suryavanshi/Terminal-Clock-ASDFGH',
     )
+    expect(
+      screen.getByRole('link', { name: /terminal clock on pypi/i }),
+    ).toHaveAttribute('href', 'https://pypi.org/project/ASDFGH/')
   })
 
   it('renders when the visitor prefers reduced motion', () => {
