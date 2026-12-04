@@ -21,6 +21,7 @@ export function ProjectCard({
   return (
     <article
       aria-labelledby={titleId}
+      data-project-card
       data-dimmed={dimmed ? 'true' : 'false'}
       className={`relative flex h-full flex-col overflow-hidden rounded-xl border transition-[filter,opacity,transform,border-color,background-color] duration-300 ease-out ${
         focused ? 'border-accent bg-surface' : 'border-line bg-background'

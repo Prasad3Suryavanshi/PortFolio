@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HashRouter, MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -284,6 +284,28 @@ describe('App landing view', () => {
       screen.getByRole('button', { name: /unfocus focuscode card/i }),
     )
 
+    expect(chotu).toHaveAttribute('data-dimmed', 'false')
+  })
+
+  it('clears the project focus when clicking outside or scrolling', async () => {
+    const user = userEvent.setup()
+
+    renderApp()
+
+    const chotu = screen.getByRole('article', { name: 'chotu' })
+
+    await user.click(screen.getByRole('button', { name: /focus focuscode card/i }))
+    expect(chotu).toHaveAttribute('data-dimmed', 'true')
+
+    await user.click(
+      screen.getByRole('heading', { name: 'A security-led hybrid' }),
+    )
+    expect(chotu).toHaveAttribute('data-dimmed', 'false')
+
+    await user.click(screen.getByRole('button', { name: /focus focuscode card/i }))
+    expect(chotu).toHaveAttribute('data-dimmed', 'true')
+
+    fireEvent.scroll(window)
     expect(chotu).toHaveAttribute('data-dimmed', 'false')
   })
 
