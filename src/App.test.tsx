@@ -209,7 +209,7 @@ describe('App landing view', () => {
     }
   })
 
-  it('tells the about story with focus areas, Japan goal, and education', () => {
+  it('tells the about story with focus areas, goal, and profile facts', () => {
     renderApp()
 
     expect(
@@ -221,20 +221,18 @@ describe('App landing view', () => {
     expect(
       screen.getByText(/build a career in Japan/i),
     ).toBeInTheDocument()
+    expect(screen.getByText('Hyderabad, India')).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', {
-        level: 4,
-        name: /JNTUH \/ Malla Reddy College of Engineering & Technology/i,
-      }),
+      screen.getByText('English (C1), Hindi, Marathi'),
     ).toBeInTheDocument()
-    expect(screen.getByText(/8\.58 CGPA/)).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', {
-        level: 4,
-        name: /Army Public School RK Puram/i,
-      }),
+      screen.getByText('B.Tech student, graduating May 2027'),
     ).toBeInTheDocument()
-    expect(screen.getByText(/93% \/ 9\.3 GPA/)).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('heading', { name: /JNTUH/i }),
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText(/8\.58 CGPA/)).not.toBeInTheDocument()
   })
 
   it('lists all four experience entries with dates, locations, and bullets', () => {

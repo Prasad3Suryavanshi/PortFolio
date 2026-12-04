@@ -24,13 +24,6 @@ export type ExperienceEntry = {
   bullets: string[]
 }
 
-export type EducationEntry = {
-  institution: string
-  period: string
-  location: string
-  detail: string
-}
-
 export const profile = {
   name: 'Prasad Suryavanshi',
   initials: 'PS',
@@ -233,21 +226,6 @@ export const experience: ExperienceEntry[] = [
     period: 'Jun 2024',
     location: 'Remote',
     bullets: ['Used MS Excel for data analysis and planning.'],
-  },
-]
-
-export const education: EducationEntry[] = [
-  {
-    institution: 'JNTUH / Malla Reddy College of Engineering & Technology',
-    period: '2023 – May 2027',
-    location: 'Hyderabad, India',
-    detail: 'B.Tech Computer Science, Cybersecurity specialization. 8.58 CGPA',
-  },
-  {
-    institution: 'Army Public School RK Puram',
-    period: 'March 2023',
-    location: 'Secunderabad, India',
-    detail: 'Class XII. 93% / 9.3 GPA',
   },
 ]
 
