@@ -67,9 +67,8 @@ export function HomePage() {
             label={sectionCopy.projects.label}
             title={sectionCopy.projects.title}
             className="md:col-span-6"
-            contentClassName="max-w-none"
           >
-            <p className="max-w-[72ch] text-pretty">{sectionCopy.projects.body}</p>
+            <p className="text-pretty">{sectionCopy.projects.body}</p>
             <ProjectsGrid />
           </BentoCard>
 
