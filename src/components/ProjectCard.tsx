@@ -21,9 +21,14 @@ export function ProjectCard({
   return (
     <article
       aria-labelledby={titleId}
-      className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-background ${
-        focused ? 'border-accent' : 'border-line'
-      } ${dimmed ? 'blur-[2px] opacity-40' : ''}`.trim()}
+      data-dimmed={dimmed ? 'true' : 'false'}
+      className={`relative flex h-full flex-col overflow-hidden rounded-xl border transition-[filter,opacity,transform,border-color,background-color] duration-300 ease-out ${
+        focused ? 'border-accent bg-surface' : 'border-line bg-background'
+      } ${
+        dimmed
+          ? 'scale-[0.985] blur-[2.5px] opacity-35'
+          : 'scale-100 blur-none opacity-100'
+      }`.trim()}
     >
       <button
         type="button"

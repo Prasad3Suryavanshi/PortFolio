@@ -271,11 +271,11 @@ describe('App landing view', () => {
     renderApp()
 
     const chotu = screen.getByRole('article', { name: 'chotu' })
-    expect(chotu.className).not.toContain('blur-[2px]')
+    expect(chotu).toHaveAttribute('data-dimmed', 'false')
 
     await user.click(screen.getByRole('button', { name: /focus focuscode card/i }))
 
-    expect(chotu.className).toContain('blur-[2px]')
+    expect(chotu).toHaveAttribute('data-dimmed', 'true')
     expect(
       screen.getByRole('button', { name: /unfocus focuscode card/i }),
     ).toHaveAttribute('aria-pressed', 'true')
@@ -284,7 +284,7 @@ describe('App landing view', () => {
       screen.getByRole('button', { name: /unfocus focuscode card/i }),
     )
 
-    expect(chotu.className).not.toContain('blur-[2px]')
+    expect(chotu).toHaveAttribute('data-dimmed', 'false')
   })
 
   it('renders when the visitor prefers reduced motion', () => {
