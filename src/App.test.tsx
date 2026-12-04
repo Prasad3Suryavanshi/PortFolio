@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HashRouter, MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { THEME_STORAGE_KEY } from './theme'
 
@@ -11,6 +11,25 @@ function renderApp() {
       <App />
     </MemoryRouter>,
   )
+}
+
+function mockReducedMotion(reduced: boolean) {
+  const original = window.matchMedia
+
+  window.matchMedia = ((query: string) => ({
+    matches: reduced && query.includes('prefers-reduced-motion'),
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
+
+  return () => {
+    window.matchMedia = original
+  }
 }
 
 beforeEach(() => {
@@ -29,11 +48,77 @@ describe('App landing view', () => {
       }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/^Security-led hybrid: cybersecurity work leads/i),
+      screen.getByText(/^Cybersecurity leads the work/i),
     ).toBeInTheDocument()
     expect(
       screen.getByText('Open to 2027 security roles'),
     ).toBeInTheDocument()
+  })
+
+  it('offers hero calls to action for the work and contact', () => {
+    renderApp()
+
+    expect(screen.getByRole('link', { name: /view projects/i })).toHaveAttribute(
+      'href',
+      '#projects',
+    )
+    expect(screen.getByRole('link', { name: /contact me/i })).toHaveAttribute(
+      'href',
+      '#contact',
+    )
+  })
+
+  it('cycles the hero role line while exposing the roles to screen readers', async () => {
+    vi.useFakeTimers()
+    const restoreMatchMedia = mockReducedMotion(false)
+
+    try {
+      renderApp()
+
+      expect(
+        screen.getByText(/security-led hybrid, ctf player, full-stack builder/i),
+      ).toBeInTheDocument()
+
+      await act(async () => {
+        vi.advanceTimersByTime(3600)
+      })
+
+      expect(
+        screen.queryByText('Security-led hybrid'),
+      ).not.toBeInTheDocument()
+    } finally {
+      restoreMatchMedia()
+      vi.useRealTimers()
+    }
+  })
+
+  it('keeps the role line still when motion is reduced', async () => {
+    vi.useFakeTimers()
+    const restoreMatchMedia = mockReducedMotion(true)
+
+    try {
+      renderApp()
+
+      expect(screen.getByText('Security-led hybrid')).toBeInTheDocument()
+
+      await act(async () => {
+        vi.advanceTimersByTime(3600)
+      })
+
+      expect(screen.getByText('Security-led hybrid')).toBeInTheDocument()
+    } finally {
+      restoreMatchMedia()
+      vi.useRealTimers()
+    }
+  })
+
+  it('renders the glyph background as a decorative layer', () => {
+    const { container } = renderApp()
+    const canvas = container.querySelector('canvas')
+
+    expect(canvas).not.toBeNull()
+    expect(canvas).toHaveAttribute('aria-hidden', 'true')
+    expect(canvas).toHaveClass('glyph-matrix', 'pointer-events-none')
   })
 
   it('uses a main landmark and a footer', () => {

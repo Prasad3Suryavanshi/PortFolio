@@ -83,6 +83,42 @@ body {
   mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
 }
 
+.glyph-matrix {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 45%,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 45%,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.animate-morph-in {
+  animation: morph-in 320ms ease-out;
+}
+
+@keyframes morph-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 html[data-theme-transition] *,
 html[data-theme-transition] *::before,
 html[data-theme-transition] *::after {

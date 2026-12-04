@@ -2,6 +2,9 @@ export const profile = {
   name: 'Prasad Suryavanshi',
   initials: 'PS',
   role: 'Security-led hybrid',
+  roles: ['Security-led hybrid', 'CTF player', 'Full-stack builder'],
+  intro:
+    'Cybersecurity leads the work. I build full-stack tools so the ideas actually ship.',
   positioning:
     'Security-led hybrid: cybersecurity work leads, backed by shipped full-stack projects.',
   status: 'Open to 2027 security roles',

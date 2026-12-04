@@ -1,29 +1,53 @@
 import { BentoCard } from '../components/BentoCard'
+import { GlyphMatrix } from '../components/GlyphMatrix'
+import { LiquidGlassPill } from '../components/LiquidGlassPill'
+import { MorphingText } from '../components/MorphingText'
 import { profile, sectionCopy } from '../content'
+import { onSectionLinkClick } from '../lib/sectionNavigation'
 
 export function HomePage() {
   return (
     <>
       <section
         aria-labelledby="hero-title"
-        className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center gap-7 px-6 py-24 text-center md:px-8"
+        className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-6 py-24 text-center md:px-8"
       >
-        <span aria-hidden="true" className="h-px w-16 bg-accent" />
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-accent">
-          {profile.role}
-        </p>
-        <h1
-          id="hero-title"
-          className="max-w-[16ch] font-display text-5xl leading-[0.95] font-semibold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl"
-        >
-          {profile.name}
-        </h1>
-        <p className="max-w-xl text-lg leading-relaxed text-muted">
-          {profile.positioning}
-        </p>
-        <p className="w-fit rounded-full border border-accent/50 px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent">
-          {profile.status}
-        </p>
+        <GlyphMatrix className="glyph-matrix absolute inset-0 opacity-60" />
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-7">
+          <LiquidGlassPill>{profile.status}</LiquidGlassPill>
+
+          <div className="min-h-[1.5rem] font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent sm:text-[0.78rem]">
+            <MorphingText texts={profile.roles} />
+          </div>
+
+          <h1
+            id="hero-title"
+            className="max-w-[16ch] font-display text-5xl leading-[0.95] font-semibold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl"
+          >
+            {profile.name}
+          </h1>
+
+          <p className="max-w-xl text-lg leading-relaxed text-muted">
+            {profile.intro}
+          </p>
+
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#projects"
+              onClick={(event) => onSectionLinkClick(event, 'projects')}
+              className="inline-flex items-center rounded-full border border-accent bg-accent px-6 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-accent-ink transition-colors hover:bg-transparent hover:text-accent"
+            >
+              View projects
+            </a>
+            <a
+              href="#contact"
+              onClick={(event) => onSectionLinkClick(event, 'contact')}
+              className="inline-flex items-center rounded-full border border-line bg-surface/70 px-6 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              Contact me
+            </a>
+          </div>
+        </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-6 pt-6 pb-24 sm:pt-10 sm:pb-32 md:px-8">

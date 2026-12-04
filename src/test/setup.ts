@@ -46,3 +46,13 @@ if (typeof globalThis.localStorage?.getItem !== 'function') {
     value: new MemoryStorage(),
   })
 }
+
+/**
+ * jsdom ships without a canvas backend. Canvas-backed decorations receive a
+ * null 2D context and render as empty layers instead of flooding the test
+ * output with "not implemented" errors.
+ */
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = (() =>
+    null) as unknown as typeof HTMLCanvasElement.prototype.getContext
+}
