@@ -209,6 +209,69 @@ describe('App landing view', () => {
     }
   })
 
+  it('tells the about story with focus areas, Japan goal, and education', () => {
+    renderApp()
+
+    expect(
+      screen.getByText('Full-stack engineering, applied security'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/build a security career in Japan/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        level: 4,
+        name: /JNTUH \/ Malla Reddy College of Engineering & Technology/i,
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/8\.58 CGPA/)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        level: 4,
+        name: /Army Public School RK Puram/i,
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/93% \/ 9\.3 GPA/)).toBeInTheDocument()
+  })
+
+  it('lists all four experience entries with dates, locations, and bullets', () => {
+    renderApp()
+
+    for (const role of [
+      /Data Analysis Intern/i,
+      /Security Analyst Job Simulation/i,
+      /Data Analysis Job Simulation/i,
+      /Excel Skills Job Simulation/i,
+    ]) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: role }),
+      ).toBeInTheDocument()
+    }
+
+    expect(screen.getByText('Vodafone Idea')).toBeInTheDocument()
+    expect(screen.getByText('Deloitte Australia (Forage)')).toBeInTheDocument()
+    expect(screen.getByText('JPMorgan Chase')).toBeInTheDocument()
+    expect(screen.getAllByText('Forage').length).toBeGreaterThan(0)
+
+    expect(screen.getByText(/Sep – Oct 2025/)).toBeInTheDocument()
+    expect(screen.getByText(/Remote, India/)).toBeInTheDocument()
+    expect(screen.getByText(/Feb 2025/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Jun 2024/).length).toBeGreaterThan(0)
+
+    expect(
+      screen.getByText(/Built SQL and Python tools to validate and explore data/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Analyzed incident logs and drafted response plans/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Built financial dashboards and automated recurring reports/i),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Used MS Excel for data analysis and planning/i),
+    ).toBeInTheDocument()
+  })
+
   it('shows all six featured projects with their links', () => {
     renderApp()
 

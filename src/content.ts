@@ -16,6 +16,21 @@ export type Project = {
   links: ProjectLink[]
 }
 
+export type ExperienceEntry = {
+  role: string
+  organisation: string
+  period: string
+  location: string
+  bullets: string[]
+}
+
+export type EducationEntry = {
+  institution: string
+  period: string
+  location: string
+  detail: string
+}
+
 export const profile = {
   name: 'Prasad Suryavanshi',
   initials: 'PS',
@@ -26,7 +41,12 @@ export const profile = {
   positioning:
     'Security-led hybrid: cybersecurity work leads, backed by shipped full-stack projects.',
   status: 'Open to 2027 security roles',
-  japanGoal: 'building a security career in Japan',
+  location: 'Hyderabad, India',
+  focusAreas: 'Full-stack engineering, applied security',
+  languages: 'English (C1), Hindi, Marathi',
+  graduation: 'B.Tech student, graduating May 2027',
+  japanGoal:
+    'Build a security career in Japan and contribute to both the Japanese and Indian tech ecosystems.',
 }
 
 export const projects: Project[] = [
@@ -178,6 +198,59 @@ export const projects: Project[] = [
   },
 ]
 
+export const experience: ExperienceEntry[] = [
+  {
+    role: 'Data Analysis Intern',
+    organisation: 'Vodafone Idea',
+    period: 'Sep – Oct 2025',
+    location: 'Remote, India',
+    bullets: [
+      'Built SQL and Python tools to validate and explore data, streamlining recurring reporting.',
+      'Prototyped SQL queries with AI-assisted tooling, cutting analysis turnaround time.',
+    ],
+  },
+  {
+    role: 'Security Analyst Job Simulation',
+    organisation: 'Deloitte Australia (Forage)',
+    period: 'Feb 2025',
+    location: 'Virtual',
+    bullets: [
+      'Analyzed incident logs and drafted response plans.',
+      'Documented vulnerabilities in structured reports for stakeholders.',
+      'Ran simulated web security audits and network analysis.',
+    ],
+  },
+  {
+    role: 'Data Analysis Job Simulation',
+    organisation: 'JPMorgan Chase',
+    period: 'Jun 2024',
+    location: 'Virtual',
+    bullets: ['Built financial dashboards and automated recurring reports.'],
+  },
+  {
+    role: 'Excel Skills Job Simulation',
+    organisation: 'Forage',
+    period: 'Jun 2024',
+    location: 'Remote',
+    bullets: ['Used MS Excel for data analysis and planning.'],
+  },
+]
+
+export const education: EducationEntry[] = [
+  {
+    institution: 'JNTUH / Malla Reddy College of Engineering & Technology',
+    period: '2023 – May 2027',
+    location: 'Hyderabad, India',
+    detail: 'B.Tech Computer Science, Cybersecurity specialization. 8.58 CGPA',
+  },
+  {
+    institution: 'Army Public School RK Puram',
+    period: 'March 2023',
+    location: 'Secunderabad, India',
+    detail: 'Class XII. 93% / 9.3 GPA',
+  },
+]
+
 export const sectionCopy = {
   projects: {
     label: '01 / Selected work',
@@ -187,7 +260,7 @@ export const sectionCopy = {
   about: {
     label: '02 / About',
     title: 'A security-led hybrid',
-    body: 'Cybersecurity work leads here. Full-stack projects are the proof that ideas leave the notebook and ship. The longer goal is building a security career in Japan.',
+    body: 'Cybersecurity work leads here. Full-stack projects are the proof that ideas leave the notebook and ship.',
   },
   experience: {
     label: '03 / Experience',

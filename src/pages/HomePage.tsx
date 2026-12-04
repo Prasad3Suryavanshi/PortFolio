@@ -1,4 +1,6 @@
+import { AboutNarrative } from '../components/AboutNarrative'
 import { BentoCard } from '../components/BentoCard'
+import { ExperienceList } from '../components/ExperienceList'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
 import { MorphingText } from '../components/MorphingText'
@@ -59,7 +61,7 @@ export function HomePage() {
             title={sectionCopy.about.title}
             className="md:col-span-6"
           >
-            <p>{sectionCopy.about.body}</p>
+            <AboutNarrative />
           </BentoCard>
 
           <BentoCard
@@ -78,7 +80,7 @@ export function HomePage() {
             title={sectionCopy.experience.title}
             className="md:col-span-3"
           >
-            <p>{sectionCopy.experience.body}</p>
+            <ExperienceList />
           </BentoCard>
 
           <BentoCard
