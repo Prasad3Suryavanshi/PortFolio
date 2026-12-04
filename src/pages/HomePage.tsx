@@ -57,7 +57,7 @@ export function HomePage() {
             id="about"
             label={sectionCopy.about.label}
             title={sectionCopy.about.title}
-            className="md:col-span-2 md:row-span-2"
+            className="md:col-span-6"
           >
             <p>{sectionCopy.about.body}</p>
           </BentoCard>
@@ -66,7 +66,7 @@ export function HomePage() {
             id="projects"
             label={sectionCopy.projects.label}
             title={sectionCopy.projects.title}
-            className="md:col-span-4 md:row-span-2"
+            className="md:col-span-6"
             contentClassName="max-w-none"
           >
             <p className="max-w-[46ch]">{sectionCopy.projects.body}</p>
