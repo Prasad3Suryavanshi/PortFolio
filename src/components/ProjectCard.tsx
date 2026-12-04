@@ -53,14 +53,14 @@ export function ProjectCard({
         <p className="font-mono text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-muted/80">
           {project.stack.join(' / ')}
         </p>
-        <div className="pointer-events-auto mt-auto flex flex-wrap gap-3 pt-1">
+        <div className="mt-auto flex flex-wrap gap-3 pt-1">
           {project.links.map((link) => (
             <a
               key={`${link.kind}-${link.href}`}
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent underline decoration-accent/40 underline-offset-4"
+              className="pointer-events-auto font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent underline decoration-accent/40 underline-offset-4"
             >
               {link.label}
             </a>
