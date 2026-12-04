@@ -102,8 +102,38 @@ body {
   mask-size: 100% 100%;
 }
 
+.comet-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 220ms ease-out;
+}
+
+.comet-card--interactive:hover {
+  will-change: transform;
+}
+
+.comet-card__spotlight {
+  position: absolute;
+  z-index: 1;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 9999px;
+  background-color: var(--accent-soft);
+  filter: blur(26px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.comet-card > *:not(.comet-card__spotlight) {
+  position: relative;
+  z-index: 2;
+}
+
 .animate-morph-in {
-  animation: morph-in 320ms ease-out;
+  animation: morph-in 260ms ease-out both;
+  display: inline-block;
+  white-space: pre;
 }
 
 @keyframes morph-in {

@@ -9,6 +9,7 @@ type BentoCardProps = {
   title: string
   children: ReactNode
   className?: string
+  contentClassName?: string
 }
 
 export function BentoCard({
@@ -17,6 +18,7 @@ export function BentoCard({
   title,
   children,
   className = '',
+  contentClassName = 'max-w-[46ch]',
 }: BentoCardProps) {
   return (
     <section
@@ -33,7 +35,7 @@ export function BentoCard({
       >
         {title}
       </h2>
-      <div className="mt-5 max-w-[46ch] text-[0.95rem] leading-7 text-muted">
+      <div className={`mt-5 text-[0.95rem] leading-7 text-muted ${contentClassName}`.trim()}>
         {children}
       </div>
     </section>

@@ -52,10 +52,26 @@ export function MorphingText({
       <span className="sr-only">{texts.join(', ')}</span>
       <span
         key={current}
+        data-testid="hero-role"
         aria-hidden="true"
-        className={reduceMotion ? '' : 'animate-morph-in'}
+        className="inline-flex flex-wrap justify-center"
       >
-        {current}
+        {Array.from(current).map((char, index) => (
+          <span
+            key={`${current}-${index}`}
+            className={reduceMotion ? undefined : 'animate-morph-in'}
+            style={
+              reduceMotion
+                ? undefined
+                : {
+                    animationDelay: `${index * 28}ms`,
+                    animationFillMode: 'both',
+                  }
+            }
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
       </span>
     </span>
   )

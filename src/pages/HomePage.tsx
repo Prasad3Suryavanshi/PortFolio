@@ -2,7 +2,8 @@ import { BentoCard } from '../components/BentoCard'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
 import { MorphingText } from '../components/MorphingText'
-import { profile, sectionCopy } from '../content'
+import { ProjectCard } from '../components/ProjectCard'
+import { profile, projects, sectionCopy } from '../content'
 import { onSectionLinkClick } from '../lib/sectionNavigation'
 
 export function HomePage() {
@@ -22,7 +23,7 @@ export function HomePage() {
 
           <h1
             id="hero-title"
-            className="max-w-[16ch] font-display text-5xl leading-[0.95] font-semibold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-7xl"
+            className="max-w-[12ch] font-mono text-6xl leading-[0.95] font-bold tracking-[-0.03em] text-balance text-ink sm:text-7xl lg:text-8xl"
           >
             {profile.name}
           </h1>
@@ -66,8 +67,14 @@ export function HomePage() {
             label={sectionCopy.projects.label}
             title={sectionCopy.projects.title}
             className="md:col-span-4 md:row-span-2"
+            contentClassName="max-w-none"
           >
-            <p>{sectionCopy.projects.body}</p>
+            <p className="max-w-[46ch]">{sectionCopy.projects.body}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {projects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
           </BentoCard>
 
           <BentoCard

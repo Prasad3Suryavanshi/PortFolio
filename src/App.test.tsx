@@ -78,17 +78,42 @@ describe('App landing view', () => {
       expect(
         screen.getByText(/security-led hybrid, ctf player, full-stack builder/i),
       ).toBeInTheDocument()
+      expect(screen.getByTestId('hero-role')).toHaveTextContent(
+        'Security-led hybrid',
+      )
 
       await act(async () => {
         vi.advanceTimersByTime(3600)
       })
 
-      expect(
-        screen.queryByText('Security-led hybrid'),
-      ).not.toBeInTheDocument()
+      expect(screen.getByTestId('hero-role')).toHaveTextContent('CTF player')
+      expect(screen.getByTestId('hero-role')).not.toHaveTextContent(
+        'Security-led hybrid',
+      )
     } finally {
       restoreMatchMedia()
       vi.useRealTimers()
+    }
+  })
+
+  it('staggers the role letters when motion is allowed', () => {
+    const restoreMatchMedia = mockReducedMotion(false)
+
+    try {
+      renderApp()
+
+      const letters = Array.from(
+        screen.getByTestId('hero-role').querySelectorAll('span'),
+      ) as HTMLElement[]
+      const delays = letters.map((letter) =>
+        Number.parseFloat(letter.style.animationDelay || '0'),
+      )
+
+      expect(letters.length).toBeGreaterThan(1)
+      expect(delays[0]).toBe(0)
+      expect(delays.at(-1)).toBeGreaterThan(0)
+    } finally {
+      restoreMatchMedia()
     }
   })
 
@@ -99,13 +124,25 @@ describe('App landing view', () => {
     try {
       renderApp()
 
-      expect(screen.getByText('Security-led hybrid')).toBeInTheDocument()
+      expect(screen.getByTestId('hero-role')).toHaveTextContent(
+        'Security-led hybrid',
+      )
+
+      const letters = Array.from(
+        screen.getByTestId('hero-role').querySelectorAll('span'),
+      ) as HTMLElement[]
+
+      expect(letters.every((letter) => letter.style.animationDelay === '')).toBe(
+        true,
+      )
 
       await act(async () => {
         vi.advanceTimersByTime(3600)
       })
 
-      expect(screen.getByText('Security-led hybrid')).toBeInTheDocument()
+      expect(screen.getByTestId('hero-role')).toHaveTextContent(
+        'Security-led hybrid',
+      )
     } finally {
       restoreMatchMedia()
       vi.useRealTimers()
@@ -170,6 +207,53 @@ describe('App landing view', () => {
         screen.getByRole('heading', { level: 2, name: heading }),
       ).toBeInTheDocument()
     }
+  })
+
+  it('shows all six featured projects with their links', () => {
+    renderApp()
+
+    for (const title of [
+      'FocusCode',
+      'chotu',
+      'newsposter & otter',
+      'saucypass',
+      'FTP secure transfer',
+      'terminal clock',
+    ]) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: title }),
+      ).toBeInTheDocument()
+    }
+
+    expect(
+      screen.getByRole('link', { name: /focuscode repository/i }),
+    ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/FocusCode')
+    expect(
+      screen.getByRole('link', { name: /chotu repository/i }),
+    ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/CHOTU')
+    expect(screen.getByRole('link', { name: /chotu live site/i })).toHaveAttribute(
+      'href',
+      'https://chotu-eight.vercel.app',
+    )
+    expect(
+      screen.getByRole('link', { name: /newsposter repository/i }),
+    ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/NewsPoster')
+    expect(screen.getByRole('link', { name: /otter repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/Prasad3Suryavanshi/Otter',
+    )
+    expect(
+      screen.getByRole('link', { name: /saucypass repository/i }),
+    ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/SaucyPass')
+    expect(
+      screen.getByRole('link', { name: /ftp secure transfer repository/i }),
+    ).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi/FTP_App')
+    expect(
+      screen.getByRole('link', { name: /terminal clock repository/i }),
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/Prasad3Suryavanshi/Terminal-Clock-ASDFGH',
+    )
   })
 
   it('renders when the visitor prefers reduced motion', () => {
