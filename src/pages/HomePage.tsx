@@ -2,8 +2,8 @@ import { BentoCard } from '../components/BentoCard'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
 import { MorphingText } from '../components/MorphingText'
-import { ProjectCard } from '../components/ProjectCard'
-import { profile, projects, sectionCopy } from '../content'
+import { ProjectsGrid } from '../components/ProjectsGrid'
+import { profile, sectionCopy } from '../content'
 import { onSectionLinkClick } from '../lib/sectionNavigation'
 
 export function HomePage() {
@@ -70,11 +70,7 @@ export function HomePage() {
             contentClassName="max-w-none"
           >
             <p className="max-w-[46ch]">{sectionCopy.projects.body}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
+            <ProjectsGrid />
           </BentoCard>
 
           <BentoCard

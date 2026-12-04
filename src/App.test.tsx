@@ -265,6 +265,28 @@ describe('App landing view', () => {
     ).toHaveAttribute('href', 'https://pypi.org/project/ASDFGH/')
   })
 
+  it('blurs the other project cards when one is toggled and clears again', async () => {
+    const user = userEvent.setup()
+
+    renderApp()
+
+    const chotu = screen.getByRole('article', { name: 'chotu' })
+    expect(chotu.className).not.toContain('blur-[2px]')
+
+    await user.click(screen.getByRole('button', { name: /focus focuscode card/i }))
+
+    expect(chotu.className).toContain('blur-[2px]')
+    expect(
+      screen.getByRole('button', { name: /unfocus focuscode card/i }),
+    ).toHaveAttribute('aria-pressed', 'true')
+
+    await user.click(
+      screen.getByRole('button', { name: /unfocus focuscode card/i }),
+    )
+
+    expect(chotu.className).not.toContain('blur-[2px]')
+  })
+
   it('renders when the visitor prefers reduced motion', () => {
     const originalMatchMedia = window.matchMedia
     window.matchMedia = ((query: string) => ({

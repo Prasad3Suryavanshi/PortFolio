@@ -1,18 +1,42 @@
 import type { Project } from '../content'
 
-export function ProjectCard({ project }: { project: Project }) {
+type ProjectCardProps = {
+  project: Project
+  focused: boolean
+  dimmed: boolean
+  onToggle: () => void
+}
+
+export function ProjectCard({
+  project,
+  focused,
+  dimmed,
+  onToggle,
+}: ProjectCardProps) {
   const titleId = `project-${project.slug}-title`
+  const focusLabel = focused
+    ? `Unfocus ${project.title} card`
+    : `Focus ${project.title} card`
 
   return (
     <article
       aria-labelledby={titleId}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-background transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-1 hover:border-accent/50 hover:bg-surface"
+      className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-background ${
+        focused ? 'border-accent' : 'border-line'
+      } ${dimmed ? 'blur-[2px] opacity-40' : ''}`.trim()}
     >
-      <div className="flex flex-1 flex-col gap-4 p-4">
+      <button
+        type="button"
+        aria-label={focusLabel}
+        aria-pressed={focused}
+        onClick={onToggle}
+        className="absolute inset-0 z-0 cursor-pointer rounded-xl"
+      />
+      <div className="pointer-events-none relative z-10 flex flex-1 flex-col gap-4 p-4">
         <div className="flex items-start justify-between gap-3">
           <h3
             id={titleId}
-            className="text-lg leading-tight tracking-[-0.02em] text-ink transition-colors group-hover:text-accent"
+            className="text-lg leading-tight tracking-[-0.02em] text-ink"
           >
             {project.title}
           </h3>
@@ -24,14 +48,14 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="font-mono text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-muted/80">
           {project.stack.join(' / ')}
         </p>
-        <div className="mt-auto flex flex-wrap gap-3 pt-1">
+        <div className="pointer-events-auto mt-auto flex flex-wrap gap-3 pt-1">
           {project.links.map((link) => (
             <a
               key={`${link.kind}-${link.href}`}
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+              className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent underline decoration-accent/40 underline-offset-4"
             >
               {link.label}
             </a>
