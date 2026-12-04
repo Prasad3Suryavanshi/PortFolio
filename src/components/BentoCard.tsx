@@ -26,7 +26,7 @@ export function BentoCard({
       aria-labelledby={`${id}-title`}
       className={`${BENTO_TILE} ${className}`}
     >
-      <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-accent">
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
         {label}
       </p>
       <h2
@@ -35,7 +35,7 @@ export function BentoCard({
       >
         {title}
       </h2>
-      <div className={`mt-5 text-[0.95rem] leading-7 text-muted ${contentClassName}`.trim()}>
+      <div className={`mt-5 text-base leading-7 text-muted sm:text-[1.05rem] sm:leading-8 ${contentClassName}`.trim()}>
         {children}
       </div>
     </section>

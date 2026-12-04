@@ -38,20 +38,20 @@ export function ProjectCard({
         onClick={onToggle}
         className="absolute inset-0 z-0 cursor-pointer rounded-xl"
       />
-      <div className="pointer-events-none relative z-10 flex flex-1 flex-col gap-4 p-4">
+      <div className="pointer-events-none relative z-10 flex flex-1 flex-col gap-4 p-5">
         <div className="flex items-start justify-between gap-3">
           <h3
             id={titleId}
-            className="text-lg leading-tight tracking-[-0.02em] text-ink"
+            className="text-xl leading-snug tracking-[-0.02em] text-ink"
           >
             {project.title}
           </h3>
-          <span className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent">
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
             {project.year}
           </span>
         </div>
-        <p className="text-[0.82rem] leading-6 text-muted">{project.summary}</p>
-        <p className="font-mono text-[0.62rem] uppercase leading-5 tracking-[0.12em] text-muted/80">
+        <p className="text-base leading-7 text-muted">{project.summary}</p>
+        <p className="font-mono text-xs uppercase leading-5 tracking-[0.08em] text-muted">
           {project.stack.join(' / ')}
         </p>
         <div className="mt-auto flex flex-wrap gap-3 pt-1">
@@ -61,7 +61,7 @@ export function ProjectCard({
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="pointer-events-auto font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent underline decoration-accent/40 underline-offset-4"
+              className="pointer-events-auto font-mono text-xs uppercase tracking-[0.08em] text-accent underline decoration-accent/40 underline-offset-4"
             >
               {link.label}
             </a>

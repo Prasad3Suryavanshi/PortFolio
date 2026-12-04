@@ -17,7 +17,7 @@ export function HomePage() {
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-7">
           <LiquidGlassPill>{profile.status}</LiquidGlassPill>
 
-          <div className="min-h-[1.5rem] font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent sm:text-[0.78rem]">
+          <div className="min-h-[1.6rem] font-mono text-[0.8rem] uppercase tracking-[0.18em] text-accent sm:text-[0.86rem]">
             <MorphingText texts={profile.roles} />
           </div>
 
@@ -28,7 +28,7 @@ export function HomePage() {
             {profile.name}
           </h1>
 
-          <p className="max-w-xl text-lg leading-relaxed text-muted">
+          <p className="max-w-2xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
             {profile.intro}
           </p>
 
@@ -36,14 +36,14 @@ export function HomePage() {
             <a
               href="#projects"
               onClick={(event) => onSectionLinkClick(event, 'projects')}
-              className="inline-flex items-center rounded-full border border-accent bg-accent px-6 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-accent-ink transition-colors hover:bg-transparent hover:text-accent"
+              className="inline-flex items-center rounded-full border border-accent bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent-ink transition-colors hover:bg-transparent hover:text-accent"
             >
               View projects
             </a>
             <a
               href="#contact"
               onClick={(event) => onSectionLinkClick(event, 'contact')}
-              className="inline-flex items-center rounded-full border border-line bg-surface/70 px-6 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent/40 hover:text-accent"
+              className="inline-flex items-center rounded-full border border-line bg-surface/70 px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent/40 hover:text-accent"
             >
               Contact me
             </a>

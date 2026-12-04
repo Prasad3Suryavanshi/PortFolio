@@ -12,7 +12,7 @@ export function SiteFooter() {
         </p>
       </div>
       <div className="mx-auto flex max-w-6xl justify-center px-6 pt-2 pb-12 text-center md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
+        <p className="font-mono text-sm uppercase tracking-[0.12em] text-muted">
           {profile.name}
         </p>
       </div>
