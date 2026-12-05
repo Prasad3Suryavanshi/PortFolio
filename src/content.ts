@@ -24,6 +24,22 @@ export type ExperienceEntry = {
   bullets: string[]
 }
 
+export type SkillGroup = {
+  label: string
+  items: string[]
+}
+
+export type Achievement = {
+  title: string
+  placement?: string
+  description: string
+}
+
+export type Certification = {
+  name: string
+  issuer?: string
+}
+
 export const profile = {
   name: 'Prasad Suryavanshi',
   initials: 'PS',
@@ -229,6 +245,66 @@ export const experience: ExperienceEntry[] = [
   },
 ]
 
+export const skillGroups: SkillGroup[] = [
+  {
+    label: 'Frontend',
+    items: ['JavaScript', 'HTML5', 'CSS'],
+  },
+  {
+    label: 'Languages',
+    items: ['Python', 'C++', 'C', 'SQL', 'Bash'],
+  },
+  {
+    label: 'Security',
+    items: ['Web security', 'networking', 'secure coding'],
+  },
+  {
+    label: 'Tools',
+    items: ['Git/GitHub', 'Vercel CI/CD', 'npm', 'pip', 'Linux'],
+  },
+  {
+    label: 'AI',
+    items: ['LLM code refactoring', 'AI-driven analysis', 'agentic SDD'],
+  },
+]
+
+export const achievements: Achievement[] = [
+  {
+    title: 'jailCTF 2026',
+    placement: '#62 globally',
+    description:
+      'Solved AI-assisted challenges in reverse engineering, OSINT, and payload construction.',
+  },
+  {
+    title: 'NDIAS Automotive/IoT CTF',
+    placement: '#162',
+    description: 'Embedded and networked systems security.',
+  },
+  {
+    title: 'picoCTF 2026, Team Solus Data',
+    placement: '#941 globally',
+    description: 'Independent problem-solving under time pressure.',
+  },
+  {
+    title: 'GDG / IIT Hyderabad AI Workshop',
+    description:
+      'Completed intensive AI training and joined CTF collaboration workshops. Contributor to the kana-dojo open-source repository.',
+  },
+]
+
+export const certifications: Certification[] = [
+  { name: 'Fortinet NSE 1 Certified', issuer: 'Fortinet' },
+  { name: 'Fortinet NSE 2 Certified', issuer: 'Fortinet' },
+  { name: 'Fundamentals of Business Analysis' },
+  { name: 'Intro to Data Science', issuer: 'Cisco' },
+  { name: 'Python for Data Science', issuer: 'NPTEL' },
+  { name: 'Cyber Job Simulation', issuer: 'Deloitte' },
+  { name: 'Excel Skills', issuer: 'JPMorgan' },
+  { name: 'English C1', issuer: 'Cambridge' },
+  { name: 'Full Stack Web', issuer: 'MRCET' },
+  { name: 'Generative AI', issuer: 'IIT Hyderabad' },
+]
+
 export const sectionCopy = {
   projects: {
     label: '01 / Selected work',
@@ -247,11 +323,21 @@ export const sectionCopy = {
   },
   skills: {
     label: '04 / Toolkit',
-    title: 'Skills and proof',
-    body: 'Languages, frameworks, security tooling, and the results that back them up.',
+    title: 'Skills',
+    body: 'Languages, frameworks, security tooling, and the workflow behind the work.',
+  },
+  achievements: {
+    label: '05 / Achievements',
+    title: 'CTF and achievements',
+    body: 'Competitive security work and the community around it.',
+  },
+  certifications: {
+    label: '06 / Credentials',
+    title: 'Certifications',
+    body: 'Baseline credentials across security, data, and web.',
   },
   contact: {
-    label: '05 / Contact',
+    label: '07 / Contact',
     title: 'Start a conversation',
     body: 'Open to 2027 security roles, collaborations, and good conversations.',
   },

@@ -4,7 +4,7 @@ export function ExperienceList() {
   return (
     <div>
       <p>{sectionCopy.experience.body}</p>
-      <ol className="mt-6 space-y-6">
+      <ol className="mt-6 grid gap-6 lg:grid-cols-2">
         {experience.map((entry) => (
           <li
             key={`${entry.organisation}-${entry.role}`}

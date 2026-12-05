@@ -1,10 +1,13 @@
 import { AboutNarrative } from '../components/AboutNarrative'
+import { AchievementList } from '../components/AchievementList'
 import { BentoCard } from '../components/BentoCard'
+import { CertificationList } from '../components/CertificationList'
 import { ExperienceList } from '../components/ExperienceList'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
 import { MorphingText } from '../components/MorphingText'
 import { ProjectsGrid } from '../components/ProjectsGrid'
+import { SkillsProof } from '../components/SkillsProof'
 import { profile, sectionCopy } from '../content'
 import { onSectionLinkClick } from '../lib/sectionNavigation'
 
@@ -78,7 +81,7 @@ export function HomePage() {
             id="experience"
             label={sectionCopy.experience.label}
             title={sectionCopy.experience.title}
-            className="md:col-span-3"
+            className="md:col-span-6"
           >
             <ExperienceList />
           </BentoCard>
@@ -87,9 +90,27 @@ export function HomePage() {
             id="skills"
             label={sectionCopy.skills.label}
             title={sectionCopy.skills.title}
-            className="md:col-span-3"
+            className="md:col-span-2"
           >
-            <p>{sectionCopy.skills.body}</p>
+            <SkillsProof />
+          </BentoCard>
+
+          <BentoCard
+            id="achievements"
+            label={sectionCopy.achievements.label}
+            title={sectionCopy.achievements.title}
+            className="md:col-span-2"
+          >
+            <AchievementList />
+          </BentoCard>
+
+          <BentoCard
+            id="certifications"
+            label={sectionCopy.certifications.label}
+            title={sectionCopy.certifications.title}
+            className="md:col-span-2"
+          >
+            <CertificationList />
           </BentoCard>
 
           <BentoCard

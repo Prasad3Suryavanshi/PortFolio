@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HashRouter, MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -173,6 +173,8 @@ describe('App landing view', () => {
       'projects',
       'experience',
       'skills',
+      'achievements',
+      'certifications',
       'contact',
     ]) {
       expect(document.getElementById(id), `section ${id}`).not.toBeNull()
@@ -200,7 +202,9 @@ describe('App landing view', () => {
       'Featured projects',
       'A security-led hybrid',
       'Where the work happened',
-      'Skills and proof',
+      'Skills',
+      'CTF and achievements',
+      'Certifications',
       'Start a conversation',
     ]) {
       expect(
@@ -270,6 +274,54 @@ describe('App landing view', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(/Used MS Excel for data analysis and planning/i),
+    ).toBeInTheDocument()
+  })
+
+  it('renders the three proof sections with their content', () => {
+    renderApp()
+
+    const skills = screen.getByRole('region', { name: 'Skills' })
+    for (const group of ['Frontend', 'Languages', 'Security', 'Tools', 'AI']) {
+      expect(within(skills).getByText(group)).toBeInTheDocument()
+    }
+    expect(
+      within(skills).getByText(/JavaScript, HTML5, CSS/),
+    ).toBeInTheDocument()
+    expect(
+      within(skills).getByText(/LLM code refactoring/),
+    ).toBeInTheDocument()
+    expect(within(skills).getByText(/agentic SDD/)).toBeInTheDocument()
+
+    const achievements = screen.getByRole('region', {
+      name: 'CTF and achievements',
+    })
+    expect(within(achievements).getAllByRole('listitem')).toHaveLength(4)
+    expect(
+      within(achievements).getByRole('heading', {
+        level: 3,
+        name: /jailCTF 2026/,
+      }),
+    ).toBeInTheDocument()
+    expect(within(achievements).getByText('#62 globally')).toBeInTheDocument()
+    expect(
+      within(achievements).getByRole('heading', {
+        level: 3,
+        name: /GDG \/ IIT Hyderabad AI Workshop/,
+      }),
+    ).toBeInTheDocument()
+
+    const certifications = screen.getByRole('region', {
+      name: 'Certifications',
+    })
+    expect(within(certifications).getAllByRole('listitem')).toHaveLength(10)
+    expect(
+      within(certifications).getByText('Fortinet NSE 1 Certified'),
+    ).toBeInTheDocument()
+    expect(
+      within(certifications).getByText('Generative AI'),
+    ).toBeInTheDocument()
+    expect(
+      within(certifications).getByText('IIT Hyderabad'),
     ).toBeInTheDocument()
   })
 
