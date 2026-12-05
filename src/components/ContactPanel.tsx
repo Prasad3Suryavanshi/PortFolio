@@ -65,7 +65,7 @@ export function ContactPanel() {
         </div>
       </div>
 
-      <div className="relative mt-10 border-t border-line pt-8">
+      <div className="relative mx-auto mt-10 max-w-2xl border-t border-line pt-8">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
           // Send a message
         </p>

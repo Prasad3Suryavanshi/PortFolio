@@ -169,7 +169,7 @@ export function ContactForm() {
         defaultValue=""
       />
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="flex flex-wrap items-center justify-center gap-4 sm:col-span-2">
         <StatusButton status={status} />
         <p
           aria-live="polite"
