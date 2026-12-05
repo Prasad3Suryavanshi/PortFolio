@@ -23,6 +23,12 @@ npm run dev
 Vite serves the app at the printed local URL. Routes are hash-based, so the
 landing page is `/#/`.
 
+## Contact form
+
+Copy `.env.example` to `.env.local` and set `VITE_FORMSPREE_ENDPOINT` to your
+Formspree form URL. Until it is set, the form shows a configuration message
+instead of pretending to send.
+
 ## Test
 
 ```sh

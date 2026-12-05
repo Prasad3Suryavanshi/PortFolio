@@ -67,6 +67,12 @@ export const contact = {
   contactCard: 'https://prasad3suryavanshi.github.io/ContactCard/',
 } as const
 
+export const inquiryTypes = [
+  { value: 'hiring', label: 'Hiring / Job opportunity' },
+  { value: 'collab', label: 'Collaborating on a project' },
+  { value: 'general', label: 'Just saying hi / Simple contact' },
+] as const
+
 export const projects: Project[] = [
   {
     slug: 'focuscode',

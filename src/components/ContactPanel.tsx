@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { contact, profile, sectionCopy } from '../content'
 import { buildVCard } from '../lib/vcard'
+import { ContactForm } from './ContactForm'
 import { ContactRipple } from './ContactRipple'
 import { QrVCard } from './QrVCard'
 
@@ -62,6 +63,13 @@ export function ContactPanel() {
             scan → vCard
           </p>
         </div>
+      </div>
+
+      <div className="relative mt-10 border-t border-line pt-8">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          // Send a message
+        </p>
+        <ContactForm />
       </div>
     </div>
   )
