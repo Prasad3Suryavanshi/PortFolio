@@ -2,6 +2,7 @@ import { AboutNarrative } from '../components/AboutNarrative'
 import { AchievementList } from '../components/AchievementList'
 import { BentoCard } from '../components/BentoCard'
 import { CertificationList } from '../components/CertificationList'
+import { ContactPanel } from '../components/ContactPanel'
 import { ExperienceList } from '../components/ExperienceList'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
@@ -119,7 +120,7 @@ export function HomePage() {
             title={sectionCopy.contact.title}
             className="md:col-span-6"
           >
-            <p>{sectionCopy.contact.body}</p>
+            <ContactPanel />
           </BentoCard>
         </div>
       </div>

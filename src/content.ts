@@ -58,6 +58,15 @@ export const profile = {
     'Build a career in Japan and contribute to both the Japanese and Indian tech ecosystems.',
 }
 
+export const contact = {
+  email: 'prasadsuryavanshi.110306@gmail.com',
+  emailDisplay: 'prasadsuryavanshi [dot] 110306 [at] gmail [dot] com',
+  github: 'https://github.com/Prasad3Suryavanshi',
+  linkedin: 'https://in.linkedin.com/in/prasad-suryavanshi',
+  portfolio: 'https://prasad3suryavanshi.github.io/PortFolio/',
+  contactCard: 'https://prasad3suryavanshi.github.io/ContactCard/',
+} as const
+
 export const projects: Project[] = [
   {
     slug: 'focuscode',

@@ -425,6 +425,41 @@ describe('App landing view', () => {
     expect(chotu).toHaveAttribute('data-dimmed', 'false')
   })
 
+  it('shows contact details with safe links and a QR vCard', () => {
+    renderApp()
+
+    const region = screen.getByRole('region', { name: 'Start a conversation' })
+
+    expect(
+      within(region).getByText(
+        'prasadsuryavanshi [dot] 110306 [at] gmail [dot] com',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      within(region).queryByText('prasadsuryavanshi.110306@gmail.com'),
+    ).not.toBeInTheDocument()
+
+    const github = within(region).getByRole('link', { name: /github/i })
+    expect(github).toHaveAttribute('href', 'https://github.com/Prasad3Suryavanshi')
+    expect(github).toHaveAttribute('target', '_blank')
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer')
+
+    const linkedin = within(region).getByRole('link', { name: /linkedin/i })
+    expect(linkedin).toHaveAttribute(
+      'href',
+      'https://in.linkedin.com/in/prasad-suryavanshi',
+    )
+    expect(linkedin).toHaveAttribute('target', '_blank')
+
+    const qr = within(region).getByRole('link', { name: /open contact card/i })
+    expect(qr).toHaveAttribute(
+      'href',
+      'https://prasad3suryavanshi.github.io/ContactCard/',
+    )
+    expect(qr.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(within(region).getByText(/scan/i)).toBeInTheDocument()
+  })
+
   it('renders when the visitor prefers reduced motion', () => {
     const originalMatchMedia = window.matchMedia
     window.matchMedia = ((query: string) => ({
