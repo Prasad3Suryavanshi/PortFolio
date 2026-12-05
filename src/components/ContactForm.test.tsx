@@ -108,7 +108,7 @@ describe('Contact form', () => {
 
     finishFetch({ ok: true })
     expect(
-      await within(region).findByText(/message sent\. thanks/i),
+      await within(region).findByText(/thank you/i),
     ).toBeInTheDocument()
     expect(within(region).getByLabelText(/your name/i)).toHaveValue('')
     expect(within(region).getByLabelText(/your message/i)).toHaveValue('')

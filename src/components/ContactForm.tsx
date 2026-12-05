@@ -8,6 +8,16 @@ const fieldClass =
 const configError =
   'Contact form isn’t configured yet. Email me directly instead.'
 
+function alertClass(status: SubmitStatus): string {
+  if (status === 'error' || status === 'unconfigured') {
+    return 'border-alert/40 bg-alert/5 text-alert'
+  }
+  if (status === 'success') {
+    return 'border-accent/40 bg-accent-soft text-ink'
+  }
+  return 'border-line bg-background text-muted'
+}
+
 export function ContactForm() {
   const endpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim()
   const [name, setName] = useState('')
@@ -62,7 +72,7 @@ export function ContactForm() {
       if (!response.ok) throw new Error('Submission failed')
 
       setStatus('success')
-      setFeedback('Message sent. Thanks — I’ll get back to you.')
+      setFeedback('Thank you! Your message has been sent — I’ll get back to you.')
       setName('')
       setEmail('')
       setMessage('')
@@ -169,15 +179,24 @@ export function ContactForm() {
         defaultValue=""
       />
 
-      <div className="flex flex-wrap items-center justify-center gap-4 sm:col-span-2">
-        <StatusButton status={status} />
+      {feedback ? (
         <p
           aria-live="polite"
-          role={status === 'error' || status === 'unconfigured' ? 'alert' : undefined}
-          className="text-sm text-muted"
+          role={
+            status === 'error' || status === 'unconfigured'
+              ? 'alert'
+              : status === 'success'
+                ? 'status'
+                : undefined
+          }
+          className={`rounded-lg border px-4 py-3 text-center text-sm sm:col-span-2 ${alertClass(status)}`}
         >
           {feedback}
         </p>
+      ) : null}
+
+      <div className="flex justify-center sm:col-span-2">
+        <StatusButton status={status} />
       </div>
     </form>
   )
