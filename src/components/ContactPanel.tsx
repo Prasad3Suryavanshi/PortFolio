@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { contact, profile, sectionCopy } from '../content'
 import { buildVCard } from '../lib/vcard'
 import { ContactForm } from './ContactForm'
-import { ContactRipple } from './ContactRipple'
 import { GlyphMatrix } from './GlyphMatrix'
 import { QrVCard } from './QrVCard'
 
@@ -29,7 +28,6 @@ export function ContactPanel() {
 
   return (
     <div className="relative">
-      <ContactRipple />
       <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <p>{sectionCopy.contact.body}</p>
