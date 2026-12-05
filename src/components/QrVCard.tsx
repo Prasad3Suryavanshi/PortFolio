@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState, type PointerEvent } from 'react'
 import QRCode from 'qrcode'
 
 type QrVCardProps = {
@@ -7,6 +7,8 @@ type QrVCardProps = {
 }
 
 export function QrVCard({ vcard, href }: QrVCardProps) {
+  const [rotate, setRotate] = useState({ x: 0, y: 0 })
+
   const modules = useMemo(() => {
     try {
       return QRCode.create(vcard, { errorCorrectionLevel: 'M' }).modules
@@ -17,18 +19,49 @@ export function QrVCard({ vcard, href }: QrVCardProps) {
 
   if (!modules) return null
 
+  function handlePointerMove(e: PointerEvent<HTMLAnchorElement>) {
+    // Tilt only for a real mouse and never when motion is reduced.
+    if (
+      e.pointerType !== 'mouse' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    const centerX = rect.width / 2
+    const centerY = rect.height / 2
+
+    // Max 15 degree tilt
+    const rotateX = ((y - centerY) / centerY) * -15
+    const rotateY = ((x - centerX) / centerX) * 15
+
+    setRotate({ x: rotateX, y: rotateY })
+  }
+
+  function handlePointerLeave() {
+    setRotate({ x: 0, y: 0 })
+  }
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Open contact card"
-      className="rounded-lg border border-line bg-white p-3 shadow-[var(--shadow)]"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative block cursor-none rounded-lg border border-line bg-white p-2.5 shadow-[var(--shadow)] transition-transform duration-200 ease-out"
+      style={{
+        transform: `perspective(1000px) rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)`,
+      }}
     >
       <svg
         aria-hidden="true"
         viewBox={`-4 -4 ${modules.size + 8} ${modules.size + 8}`}
-        className="size-48 sm:size-56"
+        className="size-32 sm:size-36"
         shapeRendering="crispEdges"
       >
         <rect

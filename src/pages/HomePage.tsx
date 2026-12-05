@@ -118,7 +118,7 @@ export function HomePage() {
             id="contact"
             label={sectionCopy.contact.label}
             title={sectionCopy.contact.title}
-            className="md:col-span-6"
+            className="md:col-span-6 min-h-[100svh]"
           >
             <ContactPanel />
           </BentoCard>

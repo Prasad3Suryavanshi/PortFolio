@@ -121,9 +121,11 @@ body {
   }
 }
 
-html[data-theme-transition] *,
-html[data-theme-transition] *::before,
-html[data-theme-transition] *::after {
+/* Exclude SVG internals: the QR code alone has thousands of rect nodes, and
+   transitioning all of them makes the theme cross-fade stutter. */
+html[data-theme-transition] *:not(svg *),
+html[data-theme-transition] *:not(svg *)::before,
+html[data-theme-transition] *:not(svg *)::after {
   transition-property: background-color, border-color, color, fill, stroke,
     box-shadow !important;
   transition-duration: 500ms !important;

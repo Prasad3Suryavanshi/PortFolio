@@ -460,6 +460,30 @@ describe('App landing view', () => {
     expect(within(region).getByText(/scan/i)).toBeInTheDocument()
   })
 
+  it('shows a scroll-to-top button after scrolling and returns to the top', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    expect(
+      screen.queryByRole('button', { name: /scroll to top of page/i }),
+    ).not.toBeInTheDocument()
+
+    const originalScrollY = window.scrollY
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+
+    try {
+      Object.defineProperty(window, 'scrollY', { value: 600, configurable: true })
+      fireEvent.scroll(window)
+
+      const button = screen.getByRole('button', { name: /scroll to top of page/i })
+      await user.click(button)
+
+      expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
+    } finally {
+      scrollTo.mockRestore()
+      Object.defineProperty(window, 'scrollY', { value: originalScrollY, configurable: true })
+    }
+  })
+
   it('renders when the visitor prefers reduced motion', () => {
     const originalMatchMedia = window.matchMedia
     window.matchMedia = ((query: string) => ({

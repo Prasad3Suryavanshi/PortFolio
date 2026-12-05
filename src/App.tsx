@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import { ScrollToTopButton } from './components/ScrollToTopButton'
 import { SiteFooter } from './components/SiteFooter'
 import { ThemeToggle } from './components/ThemeToggle'
 import { useTheme } from './hooks/useTheme'
@@ -18,6 +19,7 @@ export default function App() {
         Skip to content
       </a>
       <ThemeToggle theme={theme} onToggle={toggleTheme} />
+      <ScrollToTopButton />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
