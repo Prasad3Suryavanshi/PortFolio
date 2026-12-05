@@ -79,15 +79,6 @@ export function HomePage() {
           </BentoCard>
 
           <BentoCard
-            id="experience"
-            label={sectionCopy.experience.label}
-            title={sectionCopy.experience.title}
-            className="md:col-span-6"
-          >
-            <ExperienceList />
-          </BentoCard>
-
-          <BentoCard
             id="skills"
             label={sectionCopy.skills.label}
             title={sectionCopy.skills.title}
@@ -112,6 +103,15 @@ export function HomePage() {
             className="md:col-span-2"
           >
             <CertificationList />
+          </BentoCard>
+
+          <BentoCard
+            id="experience"
+            label={sectionCopy.experience.label}
+            title={sectionCopy.experience.title}
+            className="md:col-span-6"
+          >
+            <ExperienceList />
           </BentoCard>
 
           <BentoCard
