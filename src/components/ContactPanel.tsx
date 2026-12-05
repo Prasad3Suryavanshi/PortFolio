@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { contact, profile, sectionCopy } from '../content'
 import { buildVCard } from '../lib/vcard'
 import { ContactForm } from './ContactForm'
-import { GlyphMatrix } from './GlyphMatrix'
 import { QrVCard } from './QrVCard'
 
 function ContactFact({ label, children }: { label: string; children: ReactNode }) {
@@ -67,8 +66,7 @@ export function ContactPanel() {
       </div>
 
       <div className="relative mx-auto mt-10 max-w-2xl border-t border-line pt-8">
-        <div className="relative isolate overflow-hidden rounded-xl border border-line bg-background/40">
-          <GlyphMatrix className="glyph-matrix absolute inset-0 opacity-40" />
+        <div className="relative isolate overflow-hidden rounded-xl border border-line">
           <div className="relative mx-auto max-w-2xl px-6 py-10">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
               // Send a message
