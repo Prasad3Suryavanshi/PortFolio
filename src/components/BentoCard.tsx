@@ -29,7 +29,7 @@ export function BentoCard({
       id={id}
       aria-labelledby={`${id}-title`}
       onClick={onOpen}
-      className={`${BENTO_TILE} ${compact ? 'p-5 sm:p-6' : 'p-7 sm:p-9'} ${onOpen ? 'cursor-zoom-in' : ''} ${className}`}
+      className={`${BENTO_TILE} ${compact ? 'p-5 sm:p-6' : 'p-7 sm:p-9'} ${className}`}
     >
       <div className="flex items-start justify-between gap-3">
         <p
