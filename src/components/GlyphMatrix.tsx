@@ -39,7 +39,7 @@ function toRgba(color: string) {
  * An animated field of subtly shifting glyphs drawn on a canvas.
  * Decorative by default: pointer events pass through and it is hidden from
  * assistive technology. Draws a single static frame when the visitor prefers
- * reduced motion.
+ * reduced motion or when scrolled out of view.
  */
 export function GlyphMatrix({
   glyphs = '01·+*/<>[]{}#%&_=~^',
@@ -99,6 +99,7 @@ export function GlyphMatrix({
     let frame = 0
     let lastTick = 0
     let stopped = false
+    let isVisible = true
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1
@@ -146,19 +147,21 @@ export function GlyphMatrix({
     const tick = (time: number) => {
       if (stopped) return
 
-      if (time - lastTick >= interval) {
-        lastTick = time
+      if (isVisible && !reducedMotion) {
+        if (time - lastTick >= interval) {
+          lastTick = time
 
-        const total = cols * rows
-        const mutations = Math.max(1, Math.floor(total * mutationRate))
+          const total = cols * rows
+          const mutations = Math.max(1, Math.floor(total * mutationRate))
 
-        for (let n = 0; n < mutations; n++) {
-          const index = Math.floor(Math.random() * total)
-          cells[index] = glyphs[Math.floor(Math.random() * glyphs.length)]
-          alphas[index] = 0.05 + Math.random() * 0.45
+          for (let n = 0; n < mutations; n++) {
+            const index = Math.floor(Math.random() * total)
+            cells[index] = glyphs[Math.floor(Math.random() * glyphs.length)]
+            alphas[index] = 0.05 + Math.random() * 0.45
+          }
+
+          draw()
         }
-
-        draw()
       }
 
       frame = requestAnimationFrame(tick)
@@ -167,10 +170,8 @@ export function GlyphMatrix({
     const start = () => {
       resize()
       draw()
-      if (!reducedMotion) {
-        lastTick = 0
-        frame = requestAnimationFrame(tick)
-      }
+      lastTick = 0
+      frame = requestAnimationFrame(tick)
     }
 
     const stop = () => {
@@ -180,9 +181,7 @@ export function GlyphMatrix({
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches
-      stop()
       if (reducedMotion) draw()
-      else frame = requestAnimationFrame(tick)
     }
 
     start()
@@ -197,11 +196,23 @@ export function GlyphMatrix({
           })
     observer?.observe(canvas)
 
+    const intersectionObserver =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting
+            },
+            { threshold: 0 },
+          )
+    intersectionObserver?.observe(canvas)
+
     return () => {
       stopped = true
       stop()
       redrawRef.current = () => {}
       observer?.disconnect()
+      intersectionObserver?.disconnect()
       motionQuery?.removeEventListener('change', onMotionChange)
     }
   }, [glyphs, cellSize, mutationRate, interval, fadeBottom])

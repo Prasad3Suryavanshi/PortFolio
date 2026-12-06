@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollToTop } from '../lib/smoothScroll'
 
 export function ScrollToTopButton() {
   const [visible, setVisible] = useState(false)
@@ -21,11 +22,7 @@ export function ScrollToTopButton() {
   return (
     <button
       type="button"
-      onClick={() => {
-        const reduced =
-          window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
-      }}
+      onClick={scrollToTop}
       aria-label="Scroll to top of page"
       className="fixed right-5 bottom-6 z-50 inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface/95 text-muted shadow-[var(--shadow)] backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
     >

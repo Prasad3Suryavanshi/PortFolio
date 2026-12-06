@@ -1,18 +1,5 @@
 import type { MouseEvent } from 'react'
-
-function prefersReducedMotion() {
-  return (
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
-
-function scrollTo(target: HTMLElement) {
-  target.scrollIntoView?.({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'start',
-  })
-}
+import { scrollToElement } from './smoothScroll'
 
 /**
  * Keeps in-page anchors working under HashRouter. Without this, clicking
@@ -37,7 +24,7 @@ export function onSectionLinkClick(
   if (!target) return
 
   event.preventDefault()
-  scrollTo(target)
+  scrollToElement(target)
 
   if (sectionId === 'main') {
     target.focus({ preventScroll: true })
