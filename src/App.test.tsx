@@ -332,6 +332,39 @@ describe('App landing view', () => {
     ).toBeGreaterThan(0)
   })
 
+  it('zooms the skills tile into the grouped skill list', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const skills = screen.getByRole('region', { name: 'Skills' })
+    await user.click(within(skills).getByRole('img', { name: 'JavaScript' }))
+
+    const dialog = screen.getByRole('dialog', { name: 'Skills' })
+    expect(within(dialog).getByText('Frontend')).toBeInTheDocument()
+    expect(within(dialog).getByText('agentic SDD')).toBeInTheDocument()
+
+    await user.click(within(dialog).getByRole('button', { name: /close/i }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('zooms the certifications tile into the full credential list', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const certifications = screen.getByRole('region', {
+      name: 'Certifications',
+    })
+    await user.click(
+      within(certifications).getByRole('heading', { name: 'Certifications' }),
+    )
+
+    const dialog = screen.getByRole('dialog', { name: 'Certifications' })
+    expect(within(dialog).getAllByRole('listitem')).toHaveLength(10)
+
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
   it('shows all six featured projects with their links', () => {
     renderApp()
 

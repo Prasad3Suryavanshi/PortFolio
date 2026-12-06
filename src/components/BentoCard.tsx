@@ -10,6 +10,8 @@ type BentoCardProps = {
   children: ReactNode
   className?: string
   compact?: boolean
+  onOpen?: () => void
+  expandLabel?: string
 }
 
 export function BentoCard({
@@ -19,20 +21,39 @@ export function BentoCard({
   children,
   className = '',
   compact = false,
+  onOpen,
+  expandLabel = 'Expand section',
 }: BentoCardProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`${BENTO_TILE} ${compact ? 'p-5 sm:p-6' : 'p-7 sm:p-9'} ${className}`}
+      onClick={onOpen}
+      className={`${BENTO_TILE} ${compact ? 'p-5 sm:p-6' : 'p-7 sm:p-9'} ${onOpen ? 'cursor-zoom-in' : ''} ${className}`}
     >
-      <p
-        className={`font-mono font-medium uppercase tracking-[0.14em] text-accent ${
-          compact ? 'text-[0.65rem]' : 'text-xs'
-        }`}
-      >
-        {label}
-      </p>
+      <div className="flex items-start justify-between gap-3">
+        <p
+          className={`font-mono font-medium uppercase tracking-[0.14em] text-accent ${
+            compact ? 'text-[0.65rem]' : 'text-xs'
+          }`}
+        >
+          {label}
+        </p>
+        {onOpen ? (
+          <button
+            type="button"
+            aria-label={expandLabel}
+            title={expandLabel}
+            onClick={(event) => {
+              event.stopPropagation()
+              onOpen()
+            }}
+            className="-mr-2 -mt-1 grid size-7 shrink-0 place-items-center rounded-full border border-line font-mono text-sm leading-none text-muted transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            +
+          </button>
+        ) : null}
+      </div>
       <h2
         id={`${id}-title`}
         className={`text-ink ${

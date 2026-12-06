@@ -1,18 +1,23 @@
+import { useState } from 'react'
 import { AboutNarrative } from '../components/AboutNarrative'
 import { AchievementList } from '../components/AchievementList'
 import { BentoCard } from '../components/BentoCard'
-import { CertificationList } from '../components/CertificationList'
+import { CertificationList, CertificationsZoomContent } from '../components/CertificationList'
 import { ContactPanel } from '../components/ContactPanel'
 import { ExperienceList } from '../components/ExperienceList'
 import { GlyphMatrix } from '../components/GlyphMatrix'
 import { LiquidGlassPill } from '../components/LiquidGlassPill'
 import { MorphingText } from '../components/MorphingText'
 import { ProjectsGrid } from '../components/ProjectsGrid'
-import { SkillsProof } from '../components/SkillsProof'
+import { SkillsProof, SkillsZoomContent } from '../components/SkillsProof'
+import { ZoomDialog } from '../components/ZoomDialog'
 import { profile, sectionCopy } from '../content'
 import { onSectionLinkClick } from '../lib/sectionNavigation'
 
 export function HomePage() {
+  const [skillsOpen, setSkillsOpen] = useState(false)
+  const [certificationsOpen, setCertificationsOpen] = useState(false)
+
   return (
     <>
       <section
@@ -84,6 +89,8 @@ export function HomePage() {
               label={sectionCopy.skills.label}
               title={sectionCopy.skills.title}
               compact
+              onOpen={() => setSkillsOpen(true)}
+              expandLabel="Open skills details"
             >
               <SkillsProof />
             </BentoCard>
@@ -93,6 +100,8 @@ export function HomePage() {
               label={sectionCopy.certifications.label}
               title={sectionCopy.certifications.title}
               compact
+              onOpen={() => setCertificationsOpen(true)}
+              expandLabel="Open certifications details"
             >
               <CertificationList />
             </BentoCard>
@@ -138,6 +147,24 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <ZoomDialog
+        open={skillsOpen}
+        onClose={() => setSkillsOpen(false)}
+        label={sectionCopy.skills.label}
+        title={sectionCopy.skills.title}
+      >
+        <SkillsZoomContent />
+      </ZoomDialog>
+
+      <ZoomDialog
+        open={certificationsOpen}
+        onClose={() => setCertificationsOpen(false)}
+        label={sectionCopy.certifications.label}
+        title={sectionCopy.certifications.title}
+      >
+        <CertificationsZoomContent />
+      </ZoomDialog>
     </>
   )
 }

@@ -30,3 +30,23 @@ export function CertificationList() {
     </div>
   )
 }
+
+export function CertificationsZoomContent() {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {certifications.map((certification) => (
+        <li
+          key={`${certification.name}-${certification.issuer ?? ''}`}
+          className="rounded-xl border border-line bg-background/40 px-4 py-3"
+        >
+          <p className="text-sm leading-6 text-ink">{certification.name}</p>
+          {certification.issuer ? (
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+              {certification.issuer}
+            </p>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )
+}
