@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { THEME_STORAGE_KEY, type Theme } from '../theme'
 
-const THEME_TRANSITION_MS = 500
+const THEME_TRANSITION_MS = 250
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => void
+}
 
 function readStoredTheme(): Theme | null {
   try {
@@ -39,8 +44,25 @@ export function useTheme() {
   }, [])
 
   function toggleTheme() {
-    const root = document.documentElement
+    const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark'
+    const doc = document as ViewTransitionDocument
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    // A single composited cross-fade of the page is much cheaper than
+    // transitioning every coloured element individually.
+    if (typeof doc.startViewTransition === 'function' && !reduced) {
+      doc.startViewTransition(() => {
+        document.documentElement.dataset.theme = nextTheme
+        flushSync(() => setTheme(nextTheme))
+      })
+      return
+    }
+
+    // Fallback for browsers without View Transitions: a short, scoped
+    // background/border/text-colour fade (see index.css).
+    const root = document.documentElement
     root.dataset.themeTransition = ''
     if (transitionTimer.current !== null) {
       window.clearTimeout(transitionTimer.current)
@@ -50,7 +72,7 @@ export function useTheme() {
       transitionTimer.current = null
     }, THEME_TRANSITION_MS)
 
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+    setTheme(nextTheme)
   }
 
   return { theme, toggleTheme }
