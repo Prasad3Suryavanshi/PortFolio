@@ -121,6 +121,56 @@ body {
   }
 }
 
+.cert-marquee {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+.cert-marquee-track {
+  animation: cert-marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.cert-marquee:hover .cert-marquee-track,
+.cert-marquee:focus-within .cert-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes cert-marquee-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-marquee {
+    overflow-y: auto;
+  }
+
+  .cert-marquee-track {
+    animation: none;
+  }
+
+  .cert-marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* Exclude SVG internals: the QR code alone has thousands of rect nodes, and
    transitioning all of them makes the theme cross-fade stutter. */
 html[data-theme-transition] *:not(svg *),

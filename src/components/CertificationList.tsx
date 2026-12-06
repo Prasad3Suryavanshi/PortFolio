@@ -1,30 +1,32 @@
-import { certifications, sectionCopy } from '../content'
+import { certifications } from '../content'
+
+function CertificationItems({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul aria-hidden={hidden || undefined}>
+      {certifications.map((certification) => (
+        <li
+          key={`${certification.name}-${certification.issuer ?? ''}`}
+          className="border-b border-line/70 py-2.5 last:border-b-0"
+        >
+          <p className="text-sm leading-5 text-ink">{certification.name}</p>
+          {certification.issuer ? (
+            <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-muted">
+              {certification.issuer}
+            </p>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function CertificationList() {
   return (
-    <div>
-      <p>{sectionCopy.certifications.body}</p>
-      <ul className="mt-6 space-y-3">
-        {certifications.map((certification) => (
-          <li
-            key={`${certification.name}-${certification.issuer ?? ''}`}
-            className="flex items-start gap-3"
-          >
-            <span
-              aria-hidden="true"
-              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-            />
-            <div>
-              <p className="text-sm leading-6 text-ink">{certification.name}</p>
-              {certification.issuer ? (
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                  {certification.issuer}
-                </p>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div className="cert-marquee relative h-52 overflow-hidden">
+      <div className="cert-marquee-track">
+        <CertificationItems />
+        <CertificationItems hidden />
+      </div>
     </div>
   )
 }

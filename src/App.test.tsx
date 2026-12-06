@@ -281,16 +281,23 @@ describe('App landing view', () => {
     renderApp()
 
     const skills = screen.getByRole('region', { name: 'Skills' })
-    for (const group of ['Frontend', 'Languages', 'Security', 'Tools', 'AI']) {
-      expect(within(skills).getByText(group)).toBeInTheDocument()
+    for (const skill of [
+      'JavaScript',
+      'HTML5',
+      'CSS',
+      'Python',
+      'C++',
+      'C',
+      'SQL',
+      'Bash',
+      'Git',
+      'Linux',
+    ]) {
+      expect(
+        within(skills).getByRole('img', { name: skill }),
+        `skill icon ${skill}`,
+      ).toBeInTheDocument()
     }
-    expect(
-      within(skills).getByText(/JavaScript, HTML5, CSS/),
-    ).toBeInTheDocument()
-    expect(
-      within(skills).getByText(/LLM code refactoring/),
-    ).toBeInTheDocument()
-    expect(within(skills).getByText(/agentic SDD/)).toBeInTheDocument()
 
     const achievements = screen.getByRole('region', {
       name: 'CTF and achievements',
@@ -315,14 +322,14 @@ describe('App landing view', () => {
     })
     expect(within(certifications).getAllByRole('listitem')).toHaveLength(10)
     expect(
-      within(certifications).getByText('Fortinet NSE 1 Certified'),
-    ).toBeInTheDocument()
+      within(certifications).getAllByText('Fortinet NSE 1 Certified').length,
+    ).toBeGreaterThan(0)
     expect(
-      within(certifications).getByText('Generative AI'),
-    ).toBeInTheDocument()
+      within(certifications).getAllByText('Generative AI').length,
+    ).toBeGreaterThan(0)
     expect(
-      within(certifications).getByText('IIT Hyderabad'),
-    ).toBeInTheDocument()
+      within(certifications).getAllByText('IIT Hyderabad').length,
+    ).toBeGreaterThan(0)
   })
 
   it('shows all six featured projects with their links', () => {

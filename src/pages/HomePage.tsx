@@ -78,31 +78,33 @@ export function HomePage() {
             <ProjectsGrid />
           </BentoCard>
 
-          <BentoCard
-            id="skills"
-            label={sectionCopy.skills.label}
-            title={sectionCopy.skills.title}
-            className="md:col-span-2"
-          >
-            <SkillsProof />
-          </BentoCard>
+          <div className="grid gap-5 md:col-span-2">
+            <BentoCard
+              id="skills"
+              label={sectionCopy.skills.label}
+              title={sectionCopy.skills.title}
+              compact
+            >
+              <SkillsProof />
+            </BentoCard>
+
+            <BentoCard
+              id="certifications"
+              label={sectionCopy.certifications.label}
+              title={sectionCopy.certifications.title}
+              compact
+            >
+              <CertificationList />
+            </BentoCard>
+          </div>
 
           <BentoCard
             id="achievements"
             label={sectionCopy.achievements.label}
             title={sectionCopy.achievements.title}
-            className="md:col-span-2"
+            className="md:col-span-4"
           >
             <AchievementList />
-          </BentoCard>
-
-          <BentoCard
-            id="certifications"
-            label={sectionCopy.certifications.label}
-            title={sectionCopy.certifications.title}
-            className="md:col-span-2"
-          >
-            <CertificationList />
           </BentoCard>
 
           <BentoCard
