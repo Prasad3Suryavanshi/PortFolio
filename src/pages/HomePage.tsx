@@ -115,17 +115,29 @@ export function HomePage() {
           >
             <ExperienceList />
           </BentoCard>
-
-          <BentoCard
-            id="contact"
-            label={sectionCopy.contact.label}
-            title={sectionCopy.contact.title}
-            className="md:col-span-6 min-h-[100dvh]"
-          >
-            <ContactPanel />
-          </BentoCard>
         </div>
       </div>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-title"
+        className="relative flex min-h-[100dvh] w-full flex-col justify-center border-t border-line bg-surface px-6 py-12 [scroll-margin-top:-1.5rem] md:px-8"
+      >
+        <div className="mx-auto w-full max-w-6xl">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+            {sectionCopy.contact.label}
+          </p>
+          <h2
+            id="contact-title"
+            className="mt-4 max-w-[20ch] text-3xl leading-[1.05] tracking-[-0.02em] text-ink sm:text-4xl"
+          >
+            {sectionCopy.contact.title}
+          </h2>
+          <div className="mt-5 text-base leading-7 text-pretty text-muted sm:text-[1.05rem] sm:leading-8">
+            <ContactPanel />
+          </div>
+        </div>
+      </section>
     </>
   )
 }

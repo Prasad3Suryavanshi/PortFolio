@@ -3,7 +3,7 @@ import { inquiryTypes } from '../content'
 import { StatusButton, type SubmitStatus } from './StatusButton'
 
 const fieldClass =
-  'mt-2 w-full rounded-lg border border-line bg-background px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none'
+  'mt-2 w-full rounded-lg border border-line bg-background px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none'
 
 const configError =
   'Contact form isn’t configured yet. Email me directly instead.'
@@ -87,7 +87,7 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="mt-5 grid gap-5 sm:grid-cols-2"
+      className="mt-4 grid gap-4 sm:grid-cols-2"
     >
       <div>
         <label
@@ -161,7 +161,7 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           required
-          rows={4}
+          rows={3}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder="How can we work together?"
