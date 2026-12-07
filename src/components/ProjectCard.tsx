@@ -23,12 +23,10 @@ export function ProjectCard({
       aria-labelledby={titleId}
       data-project-card
       data-dimmed={dimmed ? 'true' : 'false'}
-      className={`relative flex h-full flex-col overflow-hidden rounded-xl border transition-[filter,opacity,transform,border-color,background-color] duration-300 ease-out ${
+      className={`relative flex h-full flex-col overflow-hidden rounded-xl border transition-[opacity,transform,border-color,background-color] duration-300 ease-out ${
         focused ? 'border-accent bg-surface' : 'border-line bg-background'
       } ${
-        dimmed
-          ? 'scale-[0.985] blur-[2.5px] opacity-35'
-          : 'scale-100 blur-none opacity-100'
+        dimmed ? 'scale-[0.985] opacity-35' : 'scale-100 opacity-100'
       }`.trim()}
     >
       <button

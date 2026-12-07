@@ -48,10 +48,14 @@ export function SkillsProof() {
     const centerY = rect.height / 2
     const rotateX = ((y - centerY) / centerY) * -12
     const rotateY = ((x - centerX) / centerX) * 12
+    // Track the pointer 1:1 while moving; the easing transition only runs on
+    // leave, so the tilt no longer lags behind the cursor.
+    card.style.transition = 'none'
     card.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px) scale(1.02)`
   }
 
   const handleMouseLeave = (card: HTMLSpanElement) => {
+    card.style.transition = 'transform 220ms cubic-bezier(0.2, 0, 0, 1)'
     card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)'
   }
 
@@ -68,7 +72,7 @@ export function SkillsProof() {
             title={skill.label}
             onMouseMove={(e) => handleMouseMove(e, e.currentTarget)}
             onMouseLeave={(e) => handleMouseLeave(e.currentTarget)}
-            style={{ transition: 'transform 160ms cubic-bezier(0.2, 0, 0, 1)' }}
+            style={{ transition: 'transform 220ms cubic-bezier(0.2, 0, 0, 1)' }}
             className={`grid place-items-center rounded-2xl border border-line bg-background/55 text-ink shadow-sm transition-colors hover:border-accent/60 hover:text-accent ${
               featured ? skill.area : 'aspect-square'
             }`}

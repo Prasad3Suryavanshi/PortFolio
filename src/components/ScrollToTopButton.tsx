@@ -24,7 +24,7 @@ export function ScrollToTopButton() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top of page"
-      className="fixed right-5 bottom-6 z-50 inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface/95 text-muted shadow-[var(--shadow)] backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+      className="fixed right-5 bottom-6 z-50 inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-muted shadow-[0_18px_40px_rgba(0,0,0,0.25)] transition-colors hover:border-accent hover:text-accent"
     >
       <svg
         aria-hidden="true"

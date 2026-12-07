@@ -16,16 +16,49 @@ export function SmoothScroll() {
       wheelMultiplier: 1,
       touchMultiplier: 1.4,
     })
-    registerSmoothScroll(lenis)
 
     let frame = 0
-    const animate = (time: number) => {
-      lenis.raf(time)
-      frame = requestAnimationFrame(animate)
+    let running = false
+    // Feed Lenis a monotonic clock with clamped deltas. After an idle gap the
+    // raw rAF timestamp can jump by seconds, which makes the scroll animation
+    // leap instead of easing.
+    let clock = 0
+    let lastFrameTime = 0
+
+    const tick = (time: number) => {
+      const delta = lastFrameTime ? Math.min(time - lastFrameTime, 50) : 16.7
+      lastFrameTime = time
+      clock += delta
+      lenis.raf(clock)
+
+      // Stop the loop once the scroll settles so an idle page costs nothing.
+      if (lenis.isScrolling || lenis.isSmooth) {
+        frame = requestAnimationFrame(tick)
+      } else {
+        frame = 0
+        running = false
+      }
     }
-    frame = requestAnimationFrame(animate)
+
+    const wake = () => {
+      if (running) return
+      running = true
+      frame = requestAnimationFrame(tick)
+    }
+
+    registerSmoothScroll(lenis, wake)
+    wake()
+
+    // Re-arm the loop when a new scroll gesture or programmatic scroll starts.
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'scroll'] as const
+    for (const name of events) {
+      window.addEventListener(name, wake, { passive: true })
+    }
 
     return () => {
+      for (const name of events) {
+        window.removeEventListener(name, wake)
+      }
       cancelAnimationFrame(frame)
       registerSmoothScroll(null)
       lenis.destroy()

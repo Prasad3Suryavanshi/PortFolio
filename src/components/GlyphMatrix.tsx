@@ -98,11 +98,15 @@ export function GlyphMatrix({
     let alphas: number[] = []
     let frame = 0
     let lastTick = 0
+    let looping = false
     let stopped = false
     let isVisible = true
+    let pageVisible = !document.hidden
 
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1
+      // The field is decorative and low-contrast; 2× is plenty and avoids
+      // quadrupling fill cost on 3× displays.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const width = canvas.clientWidth
       const height = canvas.clientHeight
 
@@ -126,7 +130,6 @@ export function GlyphMatrix({
       const width = canvas.clientWidth
       const height = canvas.clientHeight
       context.clearRect(0, 0, width, height)
-
       context.font = `${cellSize - 2}px ui-monospace, SFMono-Regular, Menlo, monospace`
       context.textBaseline = 'top'
 
@@ -142,50 +145,87 @@ export function GlyphMatrix({
       }
     }
 
+    // Repaint only the cells that mutated. A full redraw costs one fillText per
+    // cell on every tick; this keeps the per-tick work proportional to the
+    // ~4% of cells that actually change.
+    const drawCell = (index: number) => {
+      const x = index % cols
+      const y = (index / cols) | 0
+      const { r, g, b, a: colorAlpha } = rgbaRef.current
+      const fade = fadeBottom > 0 ? 1 - (y / rows) * fadeBottom : 1
+      const alpha = alphas[index] * fade * colorAlpha
+
+      context.clearRect(x * cellSize, y * cellSize, cellSize, cellSize)
+      context.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`
+      context.fillText(cells[index], x * cellSize, y * cellSize)
+    }
+
     redrawRef.current = draw
 
     const tick = (time: number) => {
-      if (stopped) return
+      if (stopped || !isVisible || !pageVisible || reducedMotion) {
+        looping = false
+        frame = 0
+        return
+      }
 
-      if (isVisible && !reducedMotion) {
-        if (time - lastTick >= interval) {
-          lastTick = time
+      if (time - lastTick >= interval) {
+        lastTick = time
 
-          const total = cols * rows
-          const mutations = Math.max(1, Math.floor(total * mutationRate))
+        const total = cols * rows
+        const mutations = Math.max(1, Math.floor(total * mutationRate))
+        context.font = `${cellSize - 2}px ui-monospace, SFMono-Regular, Menlo, monospace`
+        context.textBaseline = 'top'
 
-          for (let n = 0; n < mutations; n++) {
-            const index = Math.floor(Math.random() * total)
-            cells[index] = glyphs[Math.floor(Math.random() * glyphs.length)]
-            alphas[index] = 0.05 + Math.random() * 0.45
-          }
-
-          draw()
+        for (let n = 0; n < mutations; n++) {
+          const index = Math.floor(Math.random() * total)
+          cells[index] = glyphs[Math.floor(Math.random() * glyphs.length)]
+          alphas[index] = 0.05 + Math.random() * 0.45
+          drawCell(index)
         }
       }
 
       frame = requestAnimationFrame(tick)
     }
 
-    const start = () => {
-      resize()
-      draw()
+    const canAnimate = () =>
+      !stopped && isVisible && pageVisible && !reducedMotion
+
+    const startLoop = () => {
+      if (looping || !canAnimate()) return
+      looping = true
       lastTick = 0
       frame = requestAnimationFrame(tick)
     }
 
-    const stop = () => {
+    const stopLoop = () => {
+      looping = false
       cancelAnimationFrame(frame)
       frame = 0
     }
 
     const onMotionChange = (event: MediaQueryListEvent) => {
       reducedMotion = event.matches
-      if (reducedMotion) draw()
+      if (reducedMotion) {
+        stopLoop()
+        draw()
+      } else {
+        startLoop()
+      }
     }
 
-    start()
+    resize()
+    draw()
+    startLoop()
     motionQuery?.addEventListener('change', onMotionChange)
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden
+      lastTick = 0
+      if (pageVisible) startLoop()
+      else stopLoop()
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     const observer =
       typeof ResizeObserver === 'undefined'
@@ -202,6 +242,8 @@ export function GlyphMatrix({
         : new IntersectionObserver(
             ([entry]) => {
               isVisible = entry.isIntersecting
+              if (isVisible) startLoop()
+              else stopLoop()
             },
             { threshold: 0 },
           )
@@ -209,10 +251,11 @@ export function GlyphMatrix({
 
     return () => {
       stopped = true
-      stop()
+      stopLoop()
       redrawRef.current = () => {}
       observer?.disconnect()
       intersectionObserver?.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       motionQuery?.removeEventListener('change', onMotionChange)
     }
   }, [glyphs, cellSize, mutationRate, interval, fadeBottom])

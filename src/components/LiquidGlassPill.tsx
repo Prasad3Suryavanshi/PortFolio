@@ -15,7 +15,7 @@ export function LiquidGlassPill({
 }: LiquidGlassPillProps) {
   return (
     <p
-      className={`inline-flex items-center gap-3 rounded-full border border-accent/35 bg-surface/55 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md ${className}`}
+      className={`inline-flex items-center gap-3 rounded-full border border-accent/35 bg-surface/90 px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${className}`}
     >
       <span
         aria-hidden="true"

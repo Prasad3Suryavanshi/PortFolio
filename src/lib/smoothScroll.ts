@@ -1,9 +1,14 @@
 import type Lenis from 'lenis'
 
 let instance: Lenis | null = null
+let wakeLoop: (() => void) | null = null
 
-export function registerSmoothScroll(next: Lenis | null) {
+export function registerSmoothScroll(
+  next: Lenis | null,
+  wake?: () => void,
+) {
   instance = next
+  wakeLoop = next ? wake ?? null : null
 }
 
 export function getSmoothScroll() {
@@ -19,6 +24,7 @@ export function prefersReducedMotion() {
 
 export function scrollToElement(target: HTMLElement) {
   if (instance) {
+    wakeLoop?.()
     instance.scrollTo(target, { duration: 1.1 })
     return
   }
@@ -31,6 +37,7 @@ export function scrollToElement(target: HTMLElement) {
 
 export function scrollToTop() {
   if (instance) {
+    wakeLoop?.()
     instance.scrollTo(0, { duration: 1.1 })
     return
   }
