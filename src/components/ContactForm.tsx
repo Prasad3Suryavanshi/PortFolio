@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { inquiryTypes } from '../content'
+import { FormStatus } from './FormStatus'
 import { StatusButton, type SubmitStatus } from './StatusButton'
 
 const fieldClass = (invalid: boolean) =>
@@ -13,16 +14,6 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const configError =
   'Contact form isn’t configured yet. Email me directly instead.'
-
-function alertClass(status: SubmitStatus): string {
-  if (status === 'error' || status === 'unconfigured') {
-    return 'border-alert/40 bg-alert/5 text-alert'
-  }
-  if (status === 'success') {
-    return 'border-accent/40 bg-accent-soft text-ink'
-  }
-  return 'border-line bg-background text-muted'
-}
 
 export function ContactForm() {
   const endpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT ?? '').trim()
@@ -204,21 +195,7 @@ export function ContactForm() {
         defaultValue=""
       />
 
-      {feedback ? (
-        <p
-          aria-live="polite"
-          role={
-            status === 'error' || status === 'unconfigured'
-              ? 'alert'
-              : status === 'success'
-                ? 'status'
-                : undefined
-          }
-          className={`rounded-lg border px-4 py-3 text-center text-sm sm:col-span-2 ${alertClass(status)}`}
-        >
-          {feedback}
-        </p>
-      ) : null}
+      <FormStatus status={status} message={feedback} />
 
       <div className="flex justify-center sm:col-span-2">
         <StatusButton status={status} />
