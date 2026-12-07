@@ -21,9 +21,12 @@ export function StatusButton({ status }: { status: SubmitStatus }) {
       type="submit"
       disabled={disabled}
       aria-busy={status === 'loading'}
-      className="inline-flex min-w-44 items-center justify-center rounded-full border border-accent bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent-ink transition-colors hover:bg-transparent hover:text-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-muted"
+      data-status={status}
+      className="status-button inline-flex min-w-44 items-center justify-center rounded-full border border-accent bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent-ink transition-colors hover:bg-transparent hover:text-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-muted"
     >
-      {labels[status]}
+      <span key={status} className="status-button-label">
+        {labels[status]}
+      </span>
     </button>
   )
 }
