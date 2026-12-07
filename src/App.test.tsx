@@ -590,4 +590,20 @@ describe('App landing view', () => {
     ).toBeInTheDocument()
     expect(document.documentElement.dataset.theme).toBe('light')
   })
+
+  it('shows a not-found view for unknown routes', () => {
+    render(
+      <MemoryRouter initialEntries={['/missing']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(
+      screen.getByRole('heading', { name: /doesn.t exist/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: /back to home/i }),
+    ).toBeInTheDocument()
+    expect(document.title).toMatch(/page not found/i)
+  })
 })

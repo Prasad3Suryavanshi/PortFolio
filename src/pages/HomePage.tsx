@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AboutNarrative } from '../components/AboutNarrative'
 import { AchievementList } from '../components/AchievementList'
 import { BentoCard } from '../components/BentoCard'
@@ -17,6 +17,10 @@ import { onSectionLinkClick } from '../lib/sectionNavigation'
 export function HomePage() {
   const [skillsOpen, setSkillsOpen] = useState(false)
   const [certificationsOpen, setCertificationsOpen] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Prasad Suryavanshi — Security-led hybrid'
+  }, [])
 
   return (
     <>
