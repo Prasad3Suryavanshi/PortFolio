@@ -5,7 +5,7 @@ import { StatusButton, type SubmitStatus } from './StatusButton'
 const fieldClass = (invalid: boolean) =>
   `mt-2 w-full rounded-lg border bg-background px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:outline-none ${
     invalid
-      ? 'border-alert bg-alert/5 focus:border-alert'
+      ? 'border-alert focus:border-alert'
       : 'border-line focus:border-accent'
   }`
 
@@ -34,19 +34,16 @@ export function ContactForm() {
     endpoint ? 'idle' : 'unconfigured',
   )
   const [feedback, setFeedback] = useState(endpoint ? '' : configError)
-  // Which fields have been left (or attempted) — used to decide when to show
-  // a field as invalid instead of shouting red before the visitor types.
-  const [touched, setTouched] = useState({
-    name: false,
-    email: false,
-    message: false,
-  })
+  // Red borders flag *mistakes*, not emptiness: an empty required field is
+  // reported by the form message, while a malformed value (e.g. a broken
+  // email) is worth pointing at directly.
+  const [emailTouched, setEmailTouched] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
-  const nameInvalid = (submitted || touched.name) && !name.trim()
   const emailInvalid =
-    (submitted || touched.email) && !emailPattern.test(email.trim())
-  const messageInvalid = (submitted || touched.message) && !message.trim()
+    email.trim().length > 0 &&
+    (submitted || emailTouched) &&
+    !emailPattern.test(email.trim())
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -102,7 +99,7 @@ export function ContactForm() {
       setMessage('')
       setInquiry(inquiryTypes[0].value)
       setSubmitted(false)
-      setTouched({ name: false, email: false, message: false })
+      setEmailTouched(false)
     } catch {
       setStatus('error')
       setFeedback('Couldn’t send your message. Please try again or email me directly.')
@@ -128,10 +125,8 @@ export function ContactForm() {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
-          onBlur={() => setTouched((value) => ({ ...value, name: true }))}
-          aria-invalid={nameInvalid || undefined}
           placeholder="e.g. John Doe"
-          className={fieldClass(nameInvalid)}
+          className={fieldClass(false)}
         />
       </div>
 
@@ -149,7 +144,7 @@ export function ContactForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          onBlur={() => setTouched((value) => ({ ...value, email: true }))}
+          onBlur={() => setEmailTouched(true)}
           aria-invalid={emailInvalid || undefined}
           placeholder="hello@example.com"
           className={fieldClass(emailInvalid)}
@@ -194,10 +189,8 @@ export function ContactForm() {
           rows={3}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          onBlur={() => setTouched((value) => ({ ...value, message: true }))}
-          aria-invalid={messageInvalid || undefined}
           placeholder="How can we work together?"
-          className={fieldClass(messageInvalid)}
+          className={fieldClass(false)}
         />
       </div>
 
