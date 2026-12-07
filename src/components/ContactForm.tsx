@@ -2,8 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { inquiryTypes } from '../content'
 import { StatusButton, type SubmitStatus } from './StatusButton'
 
-const fieldClass =
-  'mt-2 w-full rounded-lg border border-line bg-background px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none'
+const fieldClass = (invalid: boolean) =>
+  `mt-2 w-full rounded-lg border bg-background px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:outline-none ${
+    invalid
+      ? 'border-alert bg-alert/5 focus:border-alert'
+      : 'border-line focus:border-accent'
+  }`
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const configError =
   'Contact form isn’t configured yet. Email me directly instead.'
@@ -28,19 +34,37 @@ export function ContactForm() {
     endpoint ? 'idle' : 'unconfigured',
   )
   const [feedback, setFeedback] = useState(endpoint ? '' : configError)
+  // Which fields have been left (or attempted) — used to decide when to show
+  // a field as invalid instead of shouting red before the visitor types.
+  const [touched, setTouched] = useState({
+    name: false,
+    email: false,
+    message: false,
+  })
+  const [submitted, setSubmitted] = useState(false)
+
+  const nameInvalid = (submitted || touched.name) && !name.trim()
+  const emailInvalid =
+    (submitted || touched.email) && !emailPattern.test(email.trim())
+  const messageInvalid = (submitted || touched.message) && !message.trim()
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setSubmitted(true)
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setStatus('error')
-      setFeedback('Please add your name, email, and message.')
-      return
-    }
+    const missingRequired = !name.trim() || !message.trim() || !email.trim()
+    const invalidEmail = !emailPattern.test(email.trim())
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (missingRequired || invalidEmail) {
       setStatus('error')
-      setFeedback('Please enter a valid email address.')
+      setFeedback(
+        missingRequired
+          ? 'Please add your name, email, and message.'
+          : 'Please enter a valid email address.',
+      )
+      if (!name.trim()) document.getElementById('contact-name')?.focus()
+      else if (invalidEmail) document.getElementById('contact-email')?.focus()
+      else document.getElementById('contact-message')?.focus()
       return
     }
 
@@ -77,6 +101,8 @@ export function ContactForm() {
       setEmail('')
       setMessage('')
       setInquiry(inquiryTypes[0].value)
+      setSubmitted(false)
+      setTouched({ name: false, email: false, message: false })
     } catch {
       setStatus('error')
       setFeedback('Couldn’t send your message. Please try again or email me directly.')
@@ -102,8 +128,10 @@ export function ContactForm() {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
+          onBlur={() => setTouched((value) => ({ ...value, name: true }))}
+          aria-invalid={nameInvalid || undefined}
           placeholder="e.g. John Doe"
-          className={fieldClass}
+          className={fieldClass(nameInvalid)}
         />
       </div>
 
@@ -121,8 +149,10 @@ export function ContactForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
+          onBlur={() => setTouched((value) => ({ ...value, email: true }))}
+          aria-invalid={emailInvalid || undefined}
           placeholder="hello@example.com"
-          className={fieldClass}
+          className={fieldClass(emailInvalid)}
         />
       </div>
 
@@ -164,8 +194,10 @@ export function ContactForm() {
           rows={3}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
+          onBlur={() => setTouched((value) => ({ ...value, message: true }))}
+          aria-invalid={messageInvalid || undefined}
           placeholder="How can we work together?"
-          className={fieldClass}
+          className={fieldClass(messageInvalid)}
         />
       </div>
 
