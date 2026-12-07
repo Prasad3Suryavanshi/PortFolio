@@ -55,15 +55,20 @@ npm run preview
 
 Deployment is automated by `.github/workflows/deploy.yml`. Every push to
 `main` installs dependencies with `npm ci`, runs the tests, builds the site,
-and publishes `dist/` to the `gh-pages` branch with
-`peaceiris/actions-gh-pages@v4`.
+uploads `dist/` as a Pages artifact, and deploys it with
+`actions/deploy-pages@v4`.
+
+The production contact form reads its Formspree endpoint from the repository
+variable `VITE_FORMSPREE_ENDPOINT` (Settings → Secrets and variables →
+Actions → Variables). It is a public form URL, not a secret, and it is baked
+into the client bundle at build time.
 
 The live site is served from:
 
 <https://prasad3suryavanshi.github.io/PortFolio/>
 
-Live deployment remains pending until a commit is pushed to `main`. The
-repository's GitHub Pages source must be set to the `gh-pages` branch.
+GitHub Pages is configured with **GitHub Actions** as its build source in the
+repository settings.
 
 ## Project structure
 
