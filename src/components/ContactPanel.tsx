@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { contact, profile, sectionCopy } from '../content'
 import { buildVCard } from '../lib/vcard'
-import { ContactForm } from './ContactForm'
+import { ContactForm, type FormOutcome } from './ContactForm'
 import { QrVCard } from './QrVCard'
 
 function ContactFact({ label, children }: { label: string; children: ReactNode }) {
@@ -24,6 +24,21 @@ export function ContactPanel() {
     linkedin: contact.linkedin,
     portfolio: contact.portfolio,
   })
+
+  // The pulse belongs to the form's outer box, not the <form> itself. Each
+  // outcome bumps a sequence number so the animation restarts even when two
+  // failures happen back to back.
+  const [pulse, setPulse] = useState<{ tone: FormOutcome; seq: number } | null>(
+    null,
+  )
+
+  const pulseClass = pulse
+    ? ` contact-form-shell is-pulse-${pulse.tone} pulse-${pulse.seq % 2 ? 'b' : 'a'}`
+    : ''
+
+  function startPulse(tone: FormOutcome) {
+    setPulse((current) => ({ tone, seq: (current?.seq ?? 0) + 1 }))
+  }
 
   return (
     <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-start md:gap-12">
@@ -64,11 +79,16 @@ export function ContactPanel() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-line p-5 sm:p-6">
+      <div
+        className={`rounded-xl border border-line p-5 sm:p-6${pulseClass}`}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setPulse(null)
+        }}
+      >
         <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
           // Send a message
         </p>
-        <ContactForm />
+        <ContactForm onOutcome={startPulse} />
       </div>
     </div>
   )

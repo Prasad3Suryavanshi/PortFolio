@@ -129,31 +129,27 @@ body {
   }
 }
 
-.contact-form {
-  border-radius: 0.75rem;
-}
-
-.contact-form.pulse-a {
+.contact-form-shell.pulse-a {
   animation-name: form-pulse-a;
 }
 
-.contact-form.pulse-b {
+.contact-form-shell.pulse-b {
   animation-name: form-pulse-b;
 }
 
-.contact-form.pulse-a,
-.contact-form.pulse-b {
+.contact-form-shell.pulse-a,
+.contact-form-shell.pulse-b {
   animation-duration: 850ms;
   animation-timing-function: ease-out;
   animation-iteration-count: 3;
   animation-fill-mode: both;
 }
 
-.contact-form.is-pulse-success {
+.contact-form-shell.is-pulse-success {
   --pulse-color: var(--success);
 }
 
-.contact-form.is-pulse-error {
+.contact-form-shell.is-pulse-error {
   --pulse-color: var(--alert);
   animation-duration: 1400ms;
 }
@@ -164,10 +160,12 @@ body {
     box-shadow: 0 0 0 0 transparent;
   }
   45% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--pulse-color) 40%, transparent);
+    box-shadow: 0 0 28px 6px
+      color-mix(in srgb, var(--pulse-color) 50%, transparent);
   }
   75% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--pulse-color) 18%, transparent);
+    box-shadow: 0 0 16px 3px
+      color-mix(in srgb, var(--pulse-color) 25%, transparent);
   }
 }
 
@@ -177,10 +175,12 @@ body {
     box-shadow: 0 0 0 0 transparent;
   }
   45% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--pulse-color) 40%, transparent);
+    box-shadow: 0 0 28px 6px
+      color-mix(in srgb, var(--pulse-color) 50%, transparent);
   }
   75% {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--pulse-color) 18%, transparent);
+    box-shadow: 0 0 16px 3px
+      color-mix(in srgb, var(--pulse-color) 25%, transparent);
   }
 }
 
